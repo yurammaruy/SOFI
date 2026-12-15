@@ -17,7 +17,7 @@ public sealed class Overlay : IDisposable
     {
         if (!config.Tracking || !config.ShowWorldMarker || spouse.Source is not (SpouseSource.Nearby or SpouseSource.Party)) return;
 
-        var tex = Res.Get("map_marker.png");
+        var tex = Res.Get("map_marker.png").GetWrapOrEmpty();
         var dl = ImGui.GetBackgroundDrawList();
         var vp = ImGui.GetMainViewport();
         const float size = 48f;

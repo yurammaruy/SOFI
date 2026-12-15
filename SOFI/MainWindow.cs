@@ -228,9 +228,17 @@ public sealed class MainWindow : Window
             if (ImGui.Button(Loc.T("use_target")) && sp.TargetName() is { } t) { nameBuf = t; cfg.SpouseName = t; cfg.Save(); }
             ImGui.Spacing();
 
-            int[] d = { cfg.WeddingYear, cfg.WeddingMonth, cfg.WeddingDay };
-            ImGui.SetNextItemWidth(300 * s);
-            if (ImGui.InputInt3(Loc.T("wedding_date"), ref d[0])) { cfg.WeddingYear = d[0]; cfg.WeddingMonth = d[1]; cfg.WeddingDay = d[2]; cfg.Save(); }
+            ImGui.TextUnformatted(Loc.T("wedding_date"));
+            int wy = cfg.WeddingYear, wm = cfg.WeddingMonth, wd = cfg.WeddingDay;
+            bool wch = false;
+            ImGui.SetNextItemWidth(110 * s); wch |= ImGui.InputInt("##wy", ref wy, 0, 0);
+            ImGui.SameLine(); ImGui.SetNextItemWidth(70 * s); wch |= ImGui.InputInt("##wm", ref wm, 0, 0);
+            ImGui.SameLine(); ImGui.SetNextItemWidth(70 * s); wch |= ImGui.InputInt("##wd", ref wd, 0, 0);
+            if (wch)
+            {
+                cfg.WeddingYear = Math.Clamp(wy, 0, 9999); cfg.WeddingMonth = Math.Clamp(wm, 0, 12); cfg.WeddingDay = Math.Clamp(wd, 0, 31);
+                cfg.Save();
+            }
             int days = cfg.ReminderDaysBefore; ImGui.SetNextItemWidth(120 * s);
             if (ImGui.InputInt(Loc.T("opt_reminder_days"), ref days)) { cfg.ReminderDaysBefore = Math.Clamp(days, 0, 60); cfg.Save(); }
             ImGui.Separator();
