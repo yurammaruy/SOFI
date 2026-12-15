@@ -28,7 +28,7 @@ Eorzea ist riesig, und Herzen verlaufen sich darin leicht. **SOFI** — das *Sig
 <table>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_locate.png" width="64"></td><td><b>Finden</b><br>Setzt deinen Herz-Pin auf die Spielkarte – genau dorthin, wo dein Partner ist – und folgt ihm in Echtzeit.</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_teleport.png" width="64"></td><td><b>Teleportieren</b><br>Ein Klick, und du bist am Ätheryten, der deinem Liebsten am nächsten ist.</td></tr>
-<tr><td width="72" align="center"><img src="../assets/icons/icon_jealousy.png" width="64"></td><td><b>Eifersucht</b><br>Kleine Augen neben der Minikarte öffnen sich, sobald jemand deinen Partner anschaut – und SOFI warnt dich. (Nur ein ganz kleines bisschen Eifersucht, versprochen.)</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_jealousy.png" width="64"></td><td><b>Eifersucht</b><br>Kleine Augen neben der Minikarte öffnen sich, sobald jemand deinen Partner anschaut – und SOFI warnt dich. Ein Klick zeigt, wer schaut – und wen dein Partner anschaut. (Nur ein ganz kleines bisschen Eifersucht, versprochen.)</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_reminder.png" width="64"></td><td><b>Erinnern</b><br>Merkt sich den Tag, an dem ihr geheiratet habt, und erinnert dich rechtzeitig an euren Hochzeitstag. Nie mehr vergessen. 💍</td></tr>
 </table>
 

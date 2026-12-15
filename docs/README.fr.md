@@ -28,7 +28,7 @@ Eorzea est immense, et les cœurs s'y perdent facilement. **SOFI** — la *Signi
 <table>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_locate.png" width="64"></td><td><b>Trouver</b><br>Place votre épingle en cœur sur la carte du jeu, à l'endroit exact de votre moitié, et la suit en temps réel.</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_teleport.png" width="64"></td><td><b>Se téléporter</b><br>Un clic et vous voilà à l'éthérite le plus proche de l'être aimé.</td></tr>
-<tr><td width="72" align="center"><img src="../assets/icons/icon_jealousy.png" width="64"></td><td><b>Jalousie</b><br>De petits yeux près de la minicarte s'ouvrent dès que quelqu'un regarde votre époux(se), et SOFI vous prévient. (Juste un tout petit peu de jalousie, promis.)</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_jealousy.png" width="64"></td><td><b>Jalousie</b><br>De petits yeux près de la minicarte s'ouvrent dès que quelqu'un regarde votre époux(se), et SOFI vous prévient. Cliquez dessus pour voir qui regarde — et qui votre époux(se) regarde. (Juste un tout petit peu de jalousie, promis.)</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_reminder.png" width="64"></td><td><b>Se souvenir</b><br>Garde le jour de votre mariage et vous prévient à l'approche de votre anniversaire de mariage. Plus jamais d'oubli. 💍</td></tr>
 </table>
 

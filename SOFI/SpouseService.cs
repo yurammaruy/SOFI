@@ -26,6 +26,7 @@ public sealed class SpouseService
     public uint JobId => config.LastJobId;
     public string LocationName { get; private set; } = "";
     public List<string> Watchers { get; } = new();
+    public string? SpouseLookingAt { get; private set; }   // jogador (que não é você) para quem o cônjuge está olhando
     private readonly HashSet<string> alerted = new();
 
     public SpouseService(Configuration c) => config = c;
@@ -36,7 +37,7 @@ public sealed class SpouseService
         nextTick = DateTime.UtcNow.AddMilliseconds(100);
 
         var me = Plugin.Objects.LocalPlayer;
-        Source = SpouseSource.Unknown; ObjectId = 0; Watchers.Clear(); LocationName = "";
+        Source = SpouseSource.Unknown; ObjectId = 0; Watchers.Clear(); LocationName = ""; SpouseLookingAt = null;
         if (me == null || string.IsNullOrWhiteSpace(config.SpouseName)) return;
 
         // 1) Perto de você
@@ -46,6 +47,7 @@ public sealed class SpouseService
             {
                 Source = SpouseSource.Nearby; Position = pc.Position; ObjectId = pc.GameObjectId;
                 SetJob(pc.ClassJob.RowId);
+                SpouseLookingAt = FindLookedAt(pc, me.GameObjectId);
                 break;
             }
         }
@@ -147,6 +149,23 @@ public sealed class SpouseService
         }
         Plugin.Chat.PrintError("[SOFI] " + Loc.T("need_target"));
         return false;
+    }
+
+    private static string? FindLookedAt(IPlayerCharacter spousePc, ulong myId)
+    {
+        var tid = spousePc.TargetObjectId;
+        if (tid == 0 || tid == 0xE0000000 || tid == myId) return null;
+        foreach (var o in Plugin.Objects)
+            if (o.GameObjectId == tid) return o is IPlayerCharacter t ? t.Name.TextValue : null;
+        return null;
+    }
+
+    /// <summary>Remove o cônjuge marcado (nenhum fica definido).</summary>
+    public void ClearSpouse()
+    {
+        config.SpouseName = ""; config.LastJobId = 0; config.Tracking = false; config.Save();
+        Source = SpouseSource.Unknown; ObjectId = 0; LocationName = ""; SpouseLookingAt = null;
+        Watchers.Clear(); alerted.Clear();
     }
 
     public string? TargetName() => Plugin.Targets.Target is IPlayerCharacter p ? p.Name.TextValue : null;

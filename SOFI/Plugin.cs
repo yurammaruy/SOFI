@@ -24,6 +24,7 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] internal static IPluginLog Log { get; private set; } = null!;
 
     private const string Cmd = "/sofi";
+    private const string ResetCmd = "/sofirest";
 
     public Configuration Config { get; }
     public SpouseService Spouse { get; }
@@ -50,6 +51,8 @@ public sealed class Plugin : IDalamudPlugin
             HelpMessage = "/sofi — janela | /sofi tp — teleportar | /sofi find — marcar no mapa",
         });
 
+        Commands.AddHandler(ResetCmd, new CommandInfo(OnReset) { HelpMessage = "", ShowInHelp = false });
+
         PluginInterface.UiBuilder.Draw += Draw;
         PluginInterface.UiBuilder.OpenMainUi += () => main.IsOpen = true;
         PluginInterface.UiBuilder.OpenConfigUi += () => main.IsOpen = true;
@@ -70,6 +73,12 @@ public sealed class Plugin : IDalamudPlugin
         }
     }
 
+    private void OnReset(string command, string args)
+    {
+        Spouse.ClearSpouse();
+        Chat.Print("[SOFI] " + Loc.T("spouse_cleared"));
+    }
+
     private void OnUpdate(IFramework _)
     {
         Spouse.Update();
@@ -87,6 +96,7 @@ public sealed class Plugin : IDalamudPlugin
         Framework.Update -= OnUpdate;
         PluginInterface.UiBuilder.Draw -= Draw;
         Commands.RemoveHandler(Cmd);
+        Commands.RemoveHandler(ResetCmd);
         windows.RemoveAllWindows();
         overlay.Dispose();
     }

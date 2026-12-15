@@ -12,7 +12,7 @@ namespace SOFI;
 /// </summary>
 public sealed class MainWindow : Window
 {
-    private const float W = 1106, H = 682, MiniH = 80;
+    private const float W = 1106, H = 682, MiniSize = 72;
 
     // retângulos dos 4 botões (x, y, w, h) no espaço de design
     private static readonly (float X, float Y, float W, float H)[] Btn =
@@ -38,7 +38,7 @@ public sealed class MainWindow : Window
     public override void PreDraw()
     {
         var s = plugin.Config.WindowScale;
-        Size = new Vector2(W, minimized ? MiniH : H) * s;
+        Size = minimized ? new Vector2(MiniSize, MiniSize) : new Vector2(W, H) * s;
         ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, Vector2.Zero);
         ImGui.PushStyleVar(ImGuiStyleVar.WindowBorderSize, 0f);
         ImGui.PushStyleVar(ImGuiStyleVar.WindowRounding, 0f);
@@ -77,29 +77,47 @@ public sealed class MainWindow : Window
         s = cfg.WindowScale; fs = Math.Clamp(s * 1.35f, 0.7f, 1.6f);
         o = ImGui.GetCursorScreenPos();
         var dl = ImGui.GetWindowDrawList();
+        if (minimized) { DrawMini(dl, sp, cfg); return; }
         ImGui.SetWindowFontScale(fs);
 
         // fundo (modelo base ou moldura vazia p/ configurações)
         var bg = Res.Get(settings ? "ui_frame.png" : "ui_main.png").GetWrapOrEmpty();
-        float vh = minimized ? MiniH / H : 1f;
-        dl.AddImage(bg.Handle, o, o + new Vector2(W, minimized ? MiniH : H) * s, Vector2.Zero, new Vector2(1, vh));
+        dl.AddImage(bg.Handle, o, o + new Vector2(W, H) * s);
 
         TitleBar(dl);
-        if (!minimized)
-        {
-            if (settings) DrawSettings();
-            else { DrawProfile(dl, cfg, sp); DrawButtons(dl, cfg, sp); }
-        }
+        if (settings) DrawSettings();
+        else { DrawProfile(dl, cfg, sp); DrawButtons(dl, cfg, sp); }
         ImGui.SetWindowFontScale(1f);
+    }
+
+    /// <summary>Modo minimizado: só o ícone do SOFI (arraste para mover, clique para restaurar).</summary>
+    private void DrawMini(ImDrawListPtr dl, SpouseService sp, Configuration cfg)
+    {
+        var min = o; var max = o + new Vector2(MiniSize, MiniSize);
+        var icon = Res.Get("icon128.png").GetWrapOrEmpty();
+        bool hov = ImGui.IsWindowHovered();
+        dl.AddImageRounded(icon.Handle, min, max, Vector2.Zero, Vector2.One, Col(1, 1, 1), 16f, ImDrawFlags.RoundCornersAll);
+        dl.AddRect(min, max, hov ? Col(1f, .85f, .55f) : Col(.55f, .23f, .26f), 16f, ImDrawFlags.RoundCornersAll, hov ? 3f : 2f);
+
+        if (cfg.JealousyEnabled && sp.Watchers.Count > 0)
+        {
+            var bc = new Vector2(max.X - 9, min.Y + 9);
+            dl.AddCircleFilled(bc, 11f, Col(.86f, .16f, .26f), 20);
+            var t = sp.Watchers.Count.ToString();
+            dl.AddText(bc - ImGui.CalcTextSize(t) / 2, Col(1, 1, 1), t);
+        }
+        if (hov) ImGui.SetTooltip(string.IsNullOrWhiteSpace(cfg.SpouseName) ? "SOFI" : cfg.SpouseName);
+        if (hov && ImGui.IsMouseReleased(ImGuiMouseButton.Left) && ImGui.GetMouseDragDelta(ImGuiMouseButton.Left).Length() < 5f)
+            minimized = false;
     }
 
     private void TitleBar(ImDrawListPtr dl)
     {
         // engrenagem (944,46) | minimizar (994,46) | fechar (1052,46)
         void Round(float cx, float cy) { if (ImGui.IsItemHovered()) dl.AddCircleFilled(P(cx, cy), 20 * s, Col(1, 1, 1, .18f)); }
-        if (Hit("##gear", 924, 26, 40, 40)) { settings = !settings; minimized = false; }
+        if (Hit("##gear", 924, 26, 40, 40)) settings = !settings;
         Round(944, 46);
-        if (Hit("##min", 974, 26, 40, 40)) minimized = !minimized;
+        if (Hit("##min", 974, 26, 40, 40)) minimized = true;
         Round(994, 46);
         if (Hit("##close", 1032, 26, 40, 40)) IsOpen = false;
         Round(1052, 46);
@@ -250,6 +268,7 @@ public sealed class MainWindow : Window
             bool he = cfg.ShowHudEyes; if (ImGui.Checkbox(Loc.T("opt_hud_eyes"), ref he)) { cfg.ShowHudEyes = he; cfg.Save(); }
             if (cfg.ShowHudEyes)
             {
+                bool sl = cfg.EyesWhenSpouseLooks; if (ImGui.Checkbox(Loc.T("opt_eyes_spouse_looks"), ref sl)) { cfg.EyesWhenSpouseLooks = sl; cfg.Save(); }
                 float ex = cfg.EyesOffsetX, ey = cfg.EyesOffsetY, es = cfg.EyesScale;
                 ImGui.TextDisabled(Loc.T("opt_eyes_adjust"));
                 ImGui.SetNextItemWidth(110 * s); bool c1 = ImGui.SliderFloat("##ex", ref ex, -120f, 120f, "%.0f");
@@ -260,8 +279,10 @@ public sealed class MainWindow : Window
             bool e = cfg.ReminderEnabled; if (ImGui.Checkbox(Loc.T("opt_reminder"), ref e)) { cfg.ReminderEnabled = e; cfg.Save(); }
             ImGui.Separator();
 
-            float ws = cfg.WindowScale; ImGui.SetNextItemWidth(200 * s);
-            if (ImGui.SliderFloat(Loc.T("opt_window_scale"), ref ws, .5f, 1.2f, "%.2f")) { cfg.WindowScale = ws; cfg.Save(); }
+            ImGui.TextUnformatted(Loc.T("opt_window_scale")); ImGui.SameLine();
+            if (ImGui.Button("-##wsm")) { cfg.WindowScale = MathF.Round(Math.Max(.5f, cfg.WindowScale - .1f), 2); cfg.Save(); }
+            ImGui.SameLine(); ImGui.TextUnformatted($"{cfg.WindowScale:F2}"); ImGui.SameLine();
+            if (ImGui.Button("+##wsp")) { cfg.WindowScale = MathF.Round(Math.Min(1.2f, cfg.WindowScale + .1f), 2); cfg.Save(); }
 
             ImGui.SetNextItemWidth(220 * s);
             int cur = Array.FindIndex(Loc.Languages, l => l.Code == cfg.Language);

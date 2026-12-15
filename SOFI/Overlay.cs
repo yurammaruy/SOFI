@@ -31,7 +31,7 @@ public sealed unsafe class Overlay : IDisposable
     /// <summary>Olhinhos perto do minimapa: fechados normalmente, abertos quando alguém olha para o cônjuge.</summary>
     private void DrawHudEyes()
     {
-        if (!config.ShowHudEyes || !config.JealousyEnabled || string.IsNullOrWhiteSpace(config.SpouseName)) return;
+        if (!config.ShowHudEyes || !config.JealousyEnabled || string.IsNullOrWhiteSpace(config.SpouseName)) { panelOpen = false; return; }
 
         var addonPtr = Plugin.GameGui.GetAddonByName("_NaviMap");
         if (addonPtr.Address == nint.Zero) return;
@@ -39,22 +39,82 @@ public sealed unsafe class Overlay : IDisposable
         if (!addon->IsVisible || addon->RootNode == null) return;
 
         float w = addon->RootNode->Width * addon->Scale, h = addon->RootNode->Height * addon->Scale;
-        bool watching = spouse.Watchers.Count > 0;
-        float pulse = watching ? 1f + 0.07f * MathF.Sin((float)ImGui.GetTime() * 7f) : 1f;
+        bool watchersNow = spouse.Watchers.Count > 0;
+        bool looksAway = config.EyesWhenSpouseLooks && spouse.SpouseLookingAt != null;
+        bool open = watchersNow || looksAway;
+        float tt = (float)ImGui.GetTime();
+        float pulse = open ? 1f + 0.07f * MathF.Sin(tt * 7f) : 1f;
 
         float ew = w * EyeFw * config.EyesScale * pulse, eh = ew * 146f / 256f;
         var center = new Vector2(addon->X + w * (EyeFx + EyeFw / 2) + config.EyesOffsetX,
                                  addon->Y + h * EyeFy + eh / 2 + config.EyesOffsetY);
         var min = center - new Vector2(ew, eh) / 2; var max = center + new Vector2(ew, eh) / 2;
 
-        var tex = Res.Get(watching ? "eyes_open.png" : "eyes_closed.png").GetWrapOrEmpty();
+        var tex = Res.Get(open ? "eyes_open.png" : "eyes_closed.png").GetWrapOrEmpty();
         var dl = ImGui.GetBackgroundDrawList();
         dl.AddImage(tex.Handle, min, max);
+        if (open)   // contorno pulsando: vermelho = alguém olha para o cônjuge · roxo = o cônjuge olha para outra pessoa
+        {
+            float al = .45f + .45f * MathF.Sin(tt * 7f);
+            var ring = watchersNow ? new Vector4(.86f, .16f, .26f, al) : new Vector4(.50f, .22f, .78f, al);
+            dl.AddRect(min - new Vector2(2, 2), max + new Vector2(2, 2), ImGui.ColorConvertFloat4ToU32(ring), 8f, ImDrawFlags.RoundCornersAll, 2f);
+        }
 
-        if (ImGui.IsMouseHoveringRect(min, max) && !ImGui.GetIO().WantCaptureMouse)
-            ImGui.SetTooltip(watching ? Loc.T("watchers_some") + "\n" + string.Join("\n", spouse.Watchers) : Loc.T("watchers_none"));
+        bool hover = ImGui.IsMouseHoveringRect(min, max) && !ImGui.GetIO().WantCaptureMouse;
+        if (hover)
+        {
+            if (ImGui.IsMouseClicked(ImGuiMouseButton.Left)) panelOpen = !panelOpen;
+            ImGui.SetTooltip(Loc.T("eyes_hint"));
+        }
+        if (panelOpen) DrawEyesPanel(max);
     }
 
+    private bool panelOpen;
+
+    /// <summary>Painel ao clicar nos olhinhos: quem olha para o cônjuge (vermelho) e para quem o cônjuge olha (roxo).</summary>
+    private void DrawEyesPanel(Vector2 eyesMax)
+    {
+        var red = new Vector4(.86f, .16f, .26f, 1f); var violet = new Vector4(.50f, .22f, .78f, 1f);
+        ImGui.SetNextWindowPos(new Vector2(eyesMax.X, eyesMax.Y + 8), ImGuiCond.Always, new Vector2(1f, 0f));
+        ImGui.PushStyleColor(ImGuiCol.WindowBg, new Vector4(.99f, .93f, .84f, .97f));
+        ImGui.PushStyleColor(ImGuiCol.Border, new Vector4(.55f, .23f, .26f, 1f));
+        ImGui.PushStyleColor(ImGuiCol.Text, new Vector4(.30f, .14f, .14f, 1f));
+        ImGui.PushStyleVar(ImGuiStyleVar.WindowRounding, 10f);
+        ImGui.PushStyleVar(ImGuiStyleVar.WindowBorderSize, 2f);
+        ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(12, 10));
+        if (ImGui.Begin("##SOFIEyesPanel", ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoTitleBar |
+                                           ImGuiWindowFlags.NoSavedSettings | ImGuiWindowFlags.NoFocusOnAppearing))
+        {
+            ImGui.TextColored(new Vector4(.7f, .2f, .3f, 1f), "♥ " + Loc.T("jealousy"));
+            ImGui.SameLine(); if (ImGui.SmallButton("x##sofieyes")) panelOpen = false;
+            ImGui.Separator();
+
+            if (spouse.Source != SpouseSource.Nearby) ImGui.TextDisabled(Loc.T("status_unknown"));
+            else
+            {
+                if (spouse.Watchers.Count == 0) ImGui.TextDisabled(Loc.T("watchers_none"));
+                else
+                {
+                    ImGui.TextColored(red, Loc.T("watchers_some"));
+                    foreach (var name in spouse.Watchers)
+                    { ImGui.PushStyleColor(ImGuiCol.Text, red); ImGui.BulletText(name); ImGui.PopStyleColor(); }
+                }
+
+                if (config.EyesWhenSpouseLooks)
+                {
+                    ImGui.Spacing(); ImGui.Separator();
+                    if (spouse.SpouseLookingAt == null) ImGui.TextDisabled(Loc.T("spouse_looking_none"));
+                    else
+                    {
+                        ImGui.TextColored(violet, Loc.T("spouse_looking"));
+                        ImGui.PushStyleColor(ImGuiCol.Text, violet); ImGui.BulletText(spouse.SpouseLookingAt); ImGui.PopStyleColor();
+                    }
+                }
+            }
+        }
+        ImGui.End();
+        ImGui.PopStyleVar(3); ImGui.PopStyleColor(3);
+    }
 
     // ------------------------------------------------------------------
     // PIN NO MAPA DO JOGO (janela "AreaMap")

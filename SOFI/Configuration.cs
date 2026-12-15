@@ -30,6 +30,7 @@ public sealed class Configuration : IPluginConfiguration
     public int ReminderDaysBefore { get; set; } = 3;
     public string LastReminderDate { get; set; } = "";
 
+    public bool EyesWhenSpouseLooks { get; set; } = true;  // olhinhos também abrem se o cônjuge olhar para outra pessoa
     public bool ShowHudEyes { get; set; } = true;       // olhinhos perto do minimapa (ciúme)
     public float EyesOffsetX { get; set; } = 0f;
     public float EyesOffsetY { get; set; } = 0f;

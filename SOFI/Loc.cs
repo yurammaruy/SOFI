@@ -26,6 +26,11 @@ public static class Loc
     {
         ["pt-BR"] = new()
         {
+            ["spouse_looking"] = "Seu cônjuge está olhando para:",
+            ["spouse_looking_none"] = "Seu cônjuge não está olhando para ninguém.",
+            ["opt_eyes_spouse_looks"] = "Abrir os olhinhos também quando meu cônjuge olhar para outra pessoa",
+            ["eyes_hint"] = "Clique para ver quem",
+            ["spouse_cleared"] = "Cônjuge removido.",
             ["map_player"] = "Você",
             ["opt_map_pin"] = "Mostrar o pin do cônjuge no mapa do jogo",
             ["spouse_set"] = "Cônjuge definido: {0}",
@@ -68,6 +73,11 @@ public static class Loc
         },
         ["en"] = new()
         {
+            ["spouse_looking"] = "Your spouse is looking at:",
+            ["spouse_looking_none"] = "Your spouse isn't looking at anyone.",
+            ["opt_eyes_spouse_looks"] = "Also open the eyes when my spouse looks at someone else",
+            ["eyes_hint"] = "Click to see who",
+            ["spouse_cleared"] = "Spouse cleared.",
             ["map_player"] = "You",
             ["opt_map_pin"] = "Show the spouse pin on the game map",
             ["spouse_set"] = "Spouse set: {0}",
@@ -110,6 +120,11 @@ public static class Loc
         },
         ["ja"] = new()
         {
+            ["spouse_looking"] = "伴侶が見ている相手：",
+            ["spouse_looking_none"] = "伴侶は誰も見ていません。",
+            ["opt_eyes_spouse_looks"] = "伴侶が他の人を見ているときも目を開く",
+            ["eyes_hint"] = "クリックで詳細",
+            ["spouse_cleared"] = "伴侶の登録を解除しました。",
             ["map_player"] = "あなた",
             ["opt_map_pin"] = "ゲームのマップに伴侶のピンを表示",
             ["spouse_set"] = "伴侶を登録しました：{0}",
@@ -152,6 +167,11 @@ public static class Loc
         },
         ["de"] = new()
         {
+            ["spouse_looking"] = "Dein Partner schaut auf:",
+            ["spouse_looking_none"] = "Dein Partner schaut niemanden an.",
+            ["opt_eyes_spouse_looks"] = "Augen auch öffnen, wenn mein Partner jemand anderen anschaut",
+            ["eyes_hint"] = "Klicken für Details",
+            ["spouse_cleared"] = "Partner entfernt.",
             ["map_player"] = "Du",
             ["opt_map_pin"] = "Partner-Pin auf der Spielkarte anzeigen",
             ["spouse_set"] = "Partner festgelegt: {0}",
@@ -194,6 +214,11 @@ public static class Loc
         },
         ["fr"] = new()
         {
+            ["spouse_looking"] = "Votre époux(se) regarde :",
+            ["spouse_looking_none"] = "Votre époux(se) ne regarde personne.",
+            ["opt_eyes_spouse_looks"] = "Ouvrir aussi les yeux quand mon époux(se) regarde quelqu'un d'autre",
+            ["eyes_hint"] = "Cliquez pour voir qui",
+            ["spouse_cleared"] = "Époux(se) retiré(e).",
             ["map_player"] = "Vous",
             ["opt_map_pin"] = "Afficher l'épingle de l'époux(se) sur la carte du jeu",
             ["spouse_set"] = "Époux(se) défini(e) : {0}",
