@@ -1,0 +1,12 @@
+{
+  "Author": "yurammaruy",
+  "Name": "SOFI",
+  "InternalName": "SOFI",
+  "Punchline": "Significant Other Finder Interface — encontre seu cônjuge em Eorzea.",
+  "Description": "Localiza seu cônjuge em tempo real, teleporta até o ponto mais próximo, mostra quem está olhando para ele (ciúme) e lembra o aniversário de casamento.",
+  "Tags": ["marriage", "spouse", "map", "teleport", "reminder", "utility"],
+  "RepoUrl": "https://github.com/yurammaruy/SOFI",
+  "IconUrl": "https://raw.githubusercontent.com/yurammaruy/SOFI/main/assets/icon.png",
+  "ImageUrls": ["https://raw.githubusercontent.com/yurammaruy/SOFI/main/assets/preview_menu.png"],
+  "CommandHelpMessage": "/sofi — abre/fecha a janela  |  /sofi tp — teleporta até seu cônjuge  |  /sofi find — marca no mapa"
+}

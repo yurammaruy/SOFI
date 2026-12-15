@@ -1,0 +1,89 @@
+using System;
+using Dalamud.Game.Command;
+using Dalamud.Interface.Windowing;
+using Dalamud.IoC;
+using Dalamud.Plugin;
+using Dalamud.Plugin.Services;
+
+namespace SOFI;
+
+public sealed class Plugin : IDalamudPlugin
+{
+    [PluginService] internal static IDalamudPluginInterface PluginInterface { get; private set; } = null!;
+    [PluginService] internal static ICommandManager Commands { get; private set; } = null!;
+    [PluginService] internal static IClientState ClientState { get; private set; } = null!;
+    [PluginService] internal static IObjectTable Objects { get; private set; } = null!;
+    [PluginService] internal static IPartyList Party { get; private set; } = null!;
+    [PluginService] internal static ITargetManager Targets { get; private set; } = null!;
+    [PluginService] internal static IFramework Framework { get; private set; } = null!;
+    [PluginService] internal static IGameGui GameGui { get; private set; } = null!;
+    [PluginService] internal static IChatGui Chat { get; private set; } = null!;
+    [PluginService] internal static IToastGui Toast { get; private set; } = null!;
+    [PluginService] internal static IDataManager Data { get; private set; } = null!;
+    [PluginService] internal static ITextureProvider Textures { get; private set; } = null!;
+    [PluginService] internal static IPluginLog Log { get; private set; } = null!;
+
+    private const string Cmd = "/sofi";
+
+    public Configuration Config { get; }
+    public SpouseService Spouse { get; }
+    public TeleportService Teleport { get; }
+    public ReminderService Reminder { get; }
+    private readonly WindowSystem windows = new("SOFI");
+    private readonly MainWindow main;
+    private readonly Overlay overlay;
+
+    public Plugin()
+    {
+        Config = PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
+        Loc.Current = Config.Language;
+
+        Spouse = new SpouseService(Config);
+        Teleport = new TeleportService(Spouse);
+        Reminder = new ReminderService(Config);
+        main = new MainWindow(this);
+        overlay = new Overlay(Config, Spouse);
+        windows.AddWindow(main);
+
+        Commands.AddHandler(Cmd, new CommandInfo(OnCommand)
+        {
+            HelpMessage = "/sofi — janela | /sofi tp — teleportar | /sofi find — marcar no mapa",
+        });
+
+        PluginInterface.UiBuilder.Draw += Draw;
+        PluginInterface.UiBuilder.OpenMainUi += () => main.IsOpen = true;
+        PluginInterface.UiBuilder.OpenConfigUi += () => main.IsOpen = true;
+        Framework.Update += OnUpdate;
+    }
+
+    private void OnCommand(string command, string args)
+    {
+        switch (args.Trim().ToLowerInvariant())
+        {
+            case "tp": Teleport.TeleportToSpouse(); break;
+            case "find": Spouse.PushMapFlag(force: true); break;
+            default: main.Toggle(); break;
+        }
+    }
+
+    private void OnUpdate(IFramework _)
+    {
+        Spouse.Update();
+        Reminder.Update();
+    }
+
+    private void Draw()
+    {
+        windows.Draw();
+        overlay.Draw();
+    }
+
+    public void Dispose()
+    {
+        Framework.Update -= OnUpdate;
+        PluginInterface.UiBuilder.Draw -= Draw;
+        Commands.RemoveHandler(Cmd);
+        windows.RemoveAllWindows();
+        overlay.Dispose();
+    }
+}

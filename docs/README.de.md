@@ -1,0 +1,80 @@
+<div align="center">
+
+🌐 [Português](../README.md) · [English](README.en.md) · [日本語](README.ja.md) · **[Deutsch](README.de.md)** · [Français](README.fr.md)
+
+<img src="../assets/banner/banner_github.png" alt="SOFI" width="100%">
+
+# 💍 SOFI 💍
+### Significant Other Finder Interface
+
+*Denn die Liebe zu finden sollte keine Nebenquest sein. 💕*
+
+![Dalamud](https://img.shields.io/badge/FFXIV-Dalamud%20Plugin-e85c6e?style=for-the-badge)
+![Made with love](https://img.shields.io/badge/Made%20with-%E2%99%A5-ff8fa3?style=for-the-badge)
+![Languages](https://img.shields.io/badge/PT%20%C2%B7%20EN%20%C2%B7%20JA%20%C2%B7%20DE%20%C2%B7%20FR-f2b84b?style=for-the-badge)
+
+</div>
+
+<p align="center"><img src="../assets/divider.png" width="520"></p>
+
+<table>
+<tr>
+<td valign="top">
+
+Eorzea ist riesig, und Herzen verlaufen sich darin leicht. **SOFI** — das *Significant Other Finder Interface* — ist ein Dalamud-Plugin, mit Liebe für eine einzige Mission gemacht: **dich zu deinem Partner zu führen**. Ohne Eile, ohne verwirrende Karten, nur du, der Mensch, den du liebst, und der Weg zu ihm. 🌸
+
+### 🌷 Was SOFI für euch beide tut
+
+<table>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_locate.png" width="64"></td><td><b>Finden</b><br>Markiert deinen Partner auf der Karte und verfolgt ihn in Echtzeit – mit einem kleinen Flügel, der über ihm in der Welt schwebt.</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_teleport.png" width="64"></td><td><b>Teleportieren</b><br>Ein Klick, und du bist am Ätheryten, der deinem Liebsten am nächsten ist.</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_jealousy.png" width="64"></td><td><b>Eifersucht</b><br>Zeigt, wer deinen Partner anschaut, und warnt dich. (Nur ein ganz kleines bisschen Eifersucht, versprochen.)</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_reminder.png" width="64"></td><td><b>Erinnern</b><br>Merkt sich euren Hochzeitstag und erinnert dich rechtzeitig. Nie mehr vergessen. 💍</td></tr>
+</table>
+
+</td>
+<td width="300" valign="top"><img src="../assets/side_character.png" width="300" alt="SOFI"></td>
+</tr>
+</table>
+
+<p align="center"><img src="../assets/divider.png" width="520"></p>
+
+## 🪞 Ein hübsches Plätzchen für eure Liebe
+
+<p align="center">
+<img src="../assets/preview_menu.png" width="49%" alt="Hauptmenü">
+<img src="../assets/preview_settings.png" width="49%" alt="Einstellungen (Zahnrad)">
+</p>
+<p align="center"><sub>Hauptmenü · Einstellungen (Zahnrad)</sub></p>
+
+## 🕊️ Installation
+
+1. Im Spiel `/xlsettings` eingeben und den Reiter **Experimentell** öffnen.
+2. Unter **Benutzerdefinierte Plugin-Repositories** die Adresse unten einfügen, auf **+** und dann **Speichern** klicken.
+3. `/xlplugins` öffnen, nach **SOFI** suchen und installieren. Fertig! 💞
+
+```
+https://raw.githubusercontent.com/yurammaruy/SOFI/main/repo.json
+```
+
+## ✨ Befehle
+
+| | |
+|---|---|
+| `/sofi` | öffnet/schließt das Fenster |
+| `/sofi tp` | teleportiert zu deinem Partner |
+| `/sofi find` | markiert deinen Partner auf der Karte |
+
+## 🍀 Gut zu wissen
+
+- Die genaue Position ist nur verfügbar, wenn dein Partner **in deiner Nähe** oder **in deiner Gruppe** ist – das erlaubt das Spiel.
+- Name des Partners und Hochzeitsdatum liefert das Spiel nicht, daher gibst du sie einmal in den Einstellungen ein (mit Button *Aktuelles Ziel verwenden*).
+- Plugins von Drittanbietern sind von Square Enix nicht offiziell erlaubt. Nutzung auf eigene Gefahr.
+
+## 🌍 Sprachen
+
+Portugiesisch (Standard), English, 日本語, Deutsch und Français. Jederzeit umschaltbar unter **Einstellungen → Sprache**.
+
+<p align="center"><img src="../assets/divider.png" width="520"></p>
+
+<p align="center">Mit 💖 gemacht von [yurammaruy](https://github.com/yurammaruy) für alle Paare in Eorzea.</p>

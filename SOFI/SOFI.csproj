@@ -1,0 +1,14 @@
+<Project Sdk="Dalamud.NET.Sdk/13.0.0">
+  <!-- Ajuste a versão do SDK para a atual (https://github.com/goatcorp/Dalamud.NET.Sdk) -->
+  <PropertyGroup>
+    <Version>0.1.0.0</Version>
+    <Description>SOFI - Significant Other Finder Interface</Description>
+    <PackageProjectUrl>https://github.com/yurammaruy/SOFI</PackageProjectUrl>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="Resources\*.png" CopyToOutputDirectory="PreserveNewest" Link="Resources\%(Filename)%(Extension)" />
+    <Content Include="..\assets\icon.png" Link="images\icon.png" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+</Project>
