@@ -26,10 +26,10 @@ Eorzea ist riesig, und Herzen verlaufen sich darin leicht. **SOFI** — das *Sig
 ### 🌷 Was SOFI für euch beide tut
 
 <table>
-<tr><td width="72" align="center"><img src="../assets/icons/icon_locate.png" width="64"></td><td><b>Finden</b><br>Markiert deinen Partner auf der Karte und verfolgt ihn in Echtzeit – mit einem kleinen Flügel, der über ihm in der Welt schwebt.</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_locate.png" width="64"></td><td><b>Finden</b><br>Markiert deinen Partner auf der Karte und verfolgt ihn in Echtzeit – mit einem kleinen Herz-Pin, der über ihm in der Welt schwebt.</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_teleport.png" width="64"></td><td><b>Teleportieren</b><br>Ein Klick, und du bist am Ätheryten, der deinem Liebsten am nächsten ist.</td></tr>
-<tr><td width="72" align="center"><img src="../assets/icons/icon_jealousy.png" width="64"></td><td><b>Eifersucht</b><br>Zeigt, wer deinen Partner anschaut, und warnt dich. (Nur ein ganz kleines bisschen Eifersucht, versprochen.)</td></tr>
-<tr><td width="72" align="center"><img src="../assets/icons/icon_reminder.png" width="64"></td><td><b>Erinnern</b><br>Merkt sich euren Hochzeitstag und erinnert dich rechtzeitig. Nie mehr vergessen. 💍</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_jealousy.png" width="64"></td><td><b>Eifersucht</b><br>Kleine Augen neben der Minikarte öffnen sich, sobald jemand deinen Partner anschaut – und SOFI warnt dich. (Nur ein ganz kleines bisschen Eifersucht, versprochen.)</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_reminder.png" width="64"></td><td><b>Erinnern</b><br>Merkt sich den Tag, an dem ihr geheiratet habt, und erinnert dich rechtzeitig an euren Hochzeitstag. Nie mehr vergessen. 💍</td></tr>
 </table>
 
 </td>
@@ -46,6 +46,8 @@ Eorzea ist riesig, und Herzen verlaufen sich darin leicht. **SOFI** — das *Sig
 <img src="../assets/preview_settings.png" width="49%" alt="Einstellungen (Zahnrad)">
 </p>
 <p align="center"><sub>Hauptmenü · Einstellungen (Zahnrad)</sub></p>
+
+<p align="center"><img src="../assets/eyes_closed.png" width="90"> &nbsp;➜&nbsp; <img src="../assets/eyes_open.png" width="90"><br><sub>Geschlossene Augen: alles ruhig · offene Augen: jemand schaut auf deine Liebe</sub></p>
 
 ## 🕊️ Installation
 
@@ -68,7 +70,7 @@ https://raw.githubusercontent.com/yurammaruy/SOFI/main/repo.json
 ## 🍀 Gut zu wissen
 
 - Die genaue Position ist nur verfügbar, wenn dein Partner **in deiner Nähe** oder **in deiner Gruppe** ist – das erlaubt das Spiel.
-- Name des Partners und Hochzeitsdatum liefert das Spiel nicht, daher gibst du sie einmal in den Einstellungen ein (mit Button *Aktuelles Ziel verwenden*).
+- Das Spiel verrät dem Plugin weder, wer dein Partner ist, noch wann ihr geheiratet habt. Wähle deinen Partner als Ziel, klicke in den Einstellungen auf **Ziel markieren** und gib das Datum eurer Hochzeit ein. Nur einmal!
 - Plugins von Drittanbietern sind von Square Enix nicht offiziell erlaubt. Nutzung auf eigene Gefahr.
 
 ## 🌍 Sprachen

@@ -133,5 +133,21 @@ public sealed class SpouseService
         return places[territory] = n;
     }
 
+    /// <summary>O cônjuge só é definido marcando-o como alvo no jogo (não há campo de texto).</summary>
+    public bool MarkTarget()
+    {
+        var me = Plugin.Objects.LocalPlayer;
+        if (Plugin.Targets.Target is IPlayerCharacter p && (me == null || p.GameObjectId != me.GameObjectId))
+        {
+            config.SpouseName = p.Name.TextValue;
+            config.LastJobId = p.ClassJob.RowId;
+            config.Save();
+            Plugin.Chat.Print("[SOFI] " + Loc.T("spouse_set", config.SpouseName));
+            return true;
+        }
+        Plugin.Chat.PrintError("[SOFI] " + Loc.T("need_target"));
+        return false;
+    }
+
     public string? TargetName() => Plugin.Targets.Target is IPlayerCharacter p ? p.Name.TextValue : null;
 }

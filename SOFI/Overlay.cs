@@ -3,17 +3,56 @@ using System.IO;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Textures;
+using FFXIVClientStructs.FFXIV.Component.GUI;
 
 namespace SOFI;
 
-/// <summary>Desenha a "asa" (marcador do cônjuge) sobre ele no mundo; na borda da tela se estiver fora de vista.</summary>
-public sealed class Overlay : IDisposable
+/// <summary>Desenha o pin de coração (marcador do cônjuge) sobre ele no mundo; na borda da tela se estiver fora de vista.</summary>
+public sealed unsafe class Overlay : IDisposable
 {
     private readonly Configuration config;
     private readonly SpouseService spouse;
     public Overlay(Configuration c, SpouseService s) { config = c; spouse = s; }
 
     public void Draw()
+    {
+        if (Plugin.GameGui.GameUiHidden) return;
+        DrawHudEyes();
+        DrawWorldMarker();
+    }
+
+    // Posição dos olhinhos relativa ao addon do minimapa (_NaviMap), medida no HUD layout:
+    // caixa vermelha = (68.9% da largura, 77% da altura), tamanho 16,3% x 9,3% do addon.
+    private const float EyeFx = 0.689f, EyeFy = 0.770f, EyeFw = 0.163f;
+
+    /// <summary>Olhinhos perto do minimapa: fechados normalmente, abertos quando alguém olha para o cônjuge.</summary>
+    private void DrawHudEyes()
+    {
+        if (!config.ShowHudEyes || !config.JealousyEnabled || string.IsNullOrWhiteSpace(config.SpouseName)) return;
+
+        var addonPtr = Plugin.GameGui.GetAddonByName("_NaviMap");
+        if (addonPtr.Address == nint.Zero) return;
+        var addon = (AtkUnitBase*)addonPtr.Address;
+        if (!addon->IsVisible || addon->RootNode == null) return;
+
+        float w = addon->RootNode->Width * addon->Scale, h = addon->RootNode->Height * addon->Scale;
+        bool watching = spouse.Watchers.Count > 0;
+        float pulse = watching ? 1f + 0.07f * MathF.Sin((float)ImGui.GetTime() * 7f) : 1f;
+
+        float ew = w * EyeFw * config.EyesScale * pulse, eh = ew * 146f / 256f;
+        var center = new Vector2(addon->X + w * (EyeFx + EyeFw / 2) + config.EyesOffsetX,
+                                 addon->Y + h * EyeFy + eh / 2 + config.EyesOffsetY);
+        var min = center - new Vector2(ew, eh) / 2; var max = center + new Vector2(ew, eh) / 2;
+
+        var tex = Res.Get(watching ? "eyes_open.png" : "eyes_closed.png").GetWrapOrEmpty();
+        var dl = ImGui.GetBackgroundDrawList();
+        dl.AddImage(tex.Handle, min, max);
+
+        if (ImGui.IsMouseHoveringRect(min, max) && !ImGui.GetIO().WantCaptureMouse)
+            ImGui.SetTooltip(watching ? Loc.T("watchers_some") + "\n" + string.Join("\n", spouse.Watchers) : Loc.T("watchers_none"));
+    }
+
+    private void DrawWorldMarker()
     {
         if (!config.Tracking || !config.ShowWorldMarker || spouse.Source is not (SpouseSource.Nearby or SpouseSource.Party)) return;
 
@@ -22,7 +61,7 @@ public sealed class Overlay : IDisposable
         var vp = ImGui.GetMainViewport();
         const float size = 48f;
 
-        var head = spouse.Position + new Vector3(0, 2.4f, 0);
+        var head = spouse.Position + new Vector3(0, 2.3f, 0);
         bool onScreen = Plugin.GameGui.WorldToScreen(head, out var sp);
         var center = vp.Pos + vp.Size / 2;
 
@@ -37,10 +76,10 @@ public sealed class Overlay : IDisposable
             sp = center + dir * k;
         }
 
-        var tl = sp - new Vector2(size / 2, size / 2);
+        var tl = sp - new Vector2(size / 2, size);   // a ponta do pin aponta para o cônjuge
         dl.AddImage(tex.Handle, tl, tl + new Vector2(size, size));
         var label = $"{spouse.Distance:F0}y";
-        dl.AddText(sp + new Vector2(-ImGui.CalcTextSize(label).X / 2, size / 2 + 2), 0xFFFFFFFF, label);
+        dl.AddText(sp + new Vector2(-ImGui.CalcTextSize(label).X / 2, 2), 0xFFFFFFFF, label);
     }
 
     public void Dispose() { }

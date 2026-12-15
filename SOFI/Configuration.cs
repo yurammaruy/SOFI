@@ -29,7 +29,21 @@ public sealed class Configuration : IPluginConfiguration
     public int ReminderDaysBefore { get; set; } = 3;
     public string LastReminderDate { get; set; } = "";
 
-    public bool HasWeddingDate => WeddingYear > 0 && WeddingMonth is >= 1 and <= 12 && WeddingDay is >= 1 and <= 31;
+    public bool ShowHudEyes { get; set; } = true;       // olhinhos perto do minimapa (ciúme)
+    public float EyesOffsetX { get; set; } = 0f;
+    public float EyesOffsetY { get; set; } = 0f;
+    public float EyesScale { get; set; } = 1f;
+
+    /// <summary>Data em que o casal se casou (passado). Inválida se futura ou inexistente.</summary>
+    public bool HasWeddingDate
+    {
+        get
+        {
+            if (WeddingYear < 2013 || WeddingYear > 9999 || WeddingMonth is < 1 or > 12 || WeddingDay < 1) return false;
+            if (WeddingDay > DateTime.DaysInMonth(WeddingYear, WeddingMonth)) return false;
+            return new DateTime(WeddingYear, WeddingMonth, WeddingDay) <= DateTime.Today;
+        }
+    }
 
     public void Save() => Plugin.PluginInterface.SavePluginConfig(this);
 }

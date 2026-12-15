@@ -26,10 +26,10 @@ Eorzea é enorme, e o coração da gente sempre acha um jeito de se perder nela.
 ### 🌷 O que o SOFI faz por vocês
 
 <table>
-<tr><td width="72" align="center"><img src="assets/icons/icon_locate.png" width="64"></td><td><b>Encontrar</b><br>Marca seu cônjuge no mapa e acompanha o movimento dele em tempo real, com uma asinha flutuando sobre ele no mundo.</td></tr>
+<tr><td width="72" align="center"><img src="assets/icons/icon_locate.png" width="64"></td><td><b>Encontrar</b><br>Marca seu cônjuge no mapa e acompanha o movimento dele em tempo real, com um pin de coração flutuando sobre ele no mundo.</td></tr>
 <tr><td width="72" align="center"><img src="assets/icons/icon_teleport.png" width="64"></td><td><b>Teleportar</b><br>Um clique e você vai para o éter mais próximo de quem você ama.</td></tr>
-<tr><td width="72" align="center"><img src="assets/icons/icon_jealousy.png" width="64"></td><td><b>Ciúme</b><br>Mostra quem está olhando para o seu cônjuge — e te avisa. (Só um pouquinho de ciúme, prometo.)</td></tr>
-<tr><td width="72" align="center"><img src="assets/icons/icon_reminder.png" width="64"></td><td><b>Lembrar</b><br>Guarda o dia do casamento e avisa quando o aniversário estiver chegando. Nunca mais esqueça. 💍</td></tr>
+<tr><td width="72" align="center"><img src="assets/icons/icon_jealousy.png" width="64"></td><td><b>Ciúme</b><br>Uns olhinhos perto do minimapa se abrem quando alguém olha para o seu cônjuge, e o SOFI te avisa. (Só um pouquinho de ciúme, prometo.)</td></tr>
+<tr><td width="72" align="center"><img src="assets/icons/icon_reminder.png" width="64"></td><td><b>Lembrar</b><br>Guarda o dia em que vocês se casaram e avisa quando o aniversário de casamento estiver chegando. Nunca mais esqueça. 💍</td></tr>
 </table>
 
 </td>
@@ -46,6 +46,8 @@ Eorzea é enorme, e o coração da gente sempre acha um jeito de se perder nela.
 <img src="assets/preview_settings.png" width="49%" alt="Configurações (engrenagem)">
 </p>
 <p align="center"><sub>Menu principal · Configurações (engrenagem)</sub></p>
+
+<p align="center"><img src="assets/eyes_closed.png" width="90"> &nbsp;➜&nbsp; <img src="assets/eyes_open.png" width="90"><br><sub>Olhinhos fechados: tudo tranquilo · abertos: alguém está olhando para o seu amor</sub></p>
 
 ## 🕊️ Instalação
 
@@ -68,7 +70,7 @@ https://raw.githubusercontent.com/yurammaruy/SOFI/main/repo.json
 ## 🍀 Bom saber
 
 - A posição exata só existe quando o seu cônjuge está **perto de você** ou **no seu grupo**: é o que o jogo permite.
-- O jogo não informa o nome do cônjuge nem a data do casamento, então você informa uma vez nas configurações (há um botão *Usar alvo atual*).
+- O jogo não diz ao plugin quem é o seu cônjuge nem quando vocês se casaram. Por isso, selecione seu cônjuge como alvo e clique em **Marcar alvo** nas configurações, e informe a data em que se casaram. É só uma vez!
 - Plugins de terceiros não são oficialmente permitidos pela Square Enix. Use por sua conta e risco.
 
 ## 🌍 Idiomas

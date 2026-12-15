@@ -26,10 +26,10 @@ Eorzea est immense, et les cœurs s'y perdent facilement. **SOFI** — la *Signi
 ### 🌷 Ce que SOFI fait pour vous deux
 
 <table>
-<tr><td width="72" align="center"><img src="../assets/icons/icon_locate.png" width="64"></td><td><b>Trouver</b><br>Marque votre moitié sur la carte et la suit en temps réel, avec une petite aile qui flotte au-dessus d'elle dans le monde.</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_locate.png" width="64"></td><td><b>Trouver</b><br>Marque votre moitié sur la carte et la suit en temps réel, avec une petite épingle en cœur qui flotte au-dessus d'elle dans le monde.</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_teleport.png" width="64"></td><td><b>Se téléporter</b><br>Un clic et vous voilà à l'éthérite le plus proche de l'être aimé.</td></tr>
-<tr><td width="72" align="center"><img src="../assets/icons/icon_jealousy.png" width="64"></td><td><b>Jalousie</b><br>Montre qui regarde votre époux(se) et vous prévient. (Juste un tout petit peu de jalousie, promis.)</td></tr>
-<tr><td width="72" align="center"><img src="../assets/icons/icon_reminder.png" width="64"></td><td><b>Se souvenir</b><br>Garde la date du mariage et vous prévient à l'approche de l'anniversaire. Plus jamais d'oubli. 💍</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_jealousy.png" width="64"></td><td><b>Jalousie</b><br>De petits yeux près de la minicarte s'ouvrent dès que quelqu'un regarde votre époux(se), et SOFI vous prévient. (Juste un tout petit peu de jalousie, promis.)</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_reminder.png" width="64"></td><td><b>Se souvenir</b><br>Garde le jour de votre mariage et vous prévient à l'approche de votre anniversaire de mariage. Plus jamais d'oubli. 💍</td></tr>
 </table>
 
 </td>
@@ -46,6 +46,8 @@ Eorzea est immense, et les cœurs s'y perdent facilement. **SOFI** — la *Signi
 <img src="../assets/preview_settings.png" width="49%" alt="Paramètres (engrenage)">
 </p>
 <p align="center"><sub>Menu principal · Paramètres (engrenage)</sub></p>
+
+<p align="center"><img src="../assets/eyes_closed.png" width="90"> &nbsp;➜&nbsp; <img src="../assets/eyes_open.png" width="90"><br><sub>Yeux fermés : tout va bien · yeux ouverts : quelqu'un regarde votre amour</sub></p>
 
 ## 🕊️ Installation
 
@@ -68,7 +70,7 @@ https://raw.githubusercontent.com/yurammaruy/SOFI/main/repo.json
 ## 🍀 Bon à savoir
 
 - La position exacte n'est disponible que si votre moitié est **près de vous** ou **dans votre groupe** : c'est ce que le jeu permet.
-- Le jeu ne fournit pas le nom de l'époux(se) ni la date du mariage : vous les saisissez une fois dans les paramètres (bouton *Utiliser la cible actuelle*).
+- Le jeu ne dit pas au plugin qui est votre époux(se) ni quand vous vous êtes mariés. Ciblez votre époux(se), cliquez sur **Marquer la cible** dans les paramètres, puis saisissez la date de votre mariage. Une seule fois !
 - Les plugins tiers ne sont pas officiellement autorisés par Square Enix. Utilisation à vos risques.
 
 ## 🌍 Langues

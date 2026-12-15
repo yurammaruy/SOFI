@@ -26,10 +26,10 @@ Eorzea is vast, and hearts have a way of getting lost in it. **SOFI** — the *S
 ### 🌷 What SOFI does for you two
 
 <table>
-<tr><td width="72" align="center"><img src="../assets/icons/icon_locate.png" width="64"></td><td><b>Find</b><br>Marks your spouse on the map and follows them in real time, with a little wing floating above them in the world.</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_locate.png" width="64"></td><td><b>Find</b><br>Marks your spouse on the map and follows them in real time, with a little heart pin floating above them in the world.</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_teleport.png" width="64"></td><td><b>Teleport</b><br>One click and you are at the aetheryte closest to the one you love.</td></tr>
-<tr><td width="72" align="center"><img src="../assets/icons/icon_jealousy.png" width="64"></td><td><b>Jealousy</b><br>Shows who is looking at your spouse and lets you know. (Just a tiny bit of jealousy, promise.)</td></tr>
-<tr><td width="72" align="center"><img src="../assets/icons/icon_reminder.png" width="64"></td><td><b>Remember</b><br>Keeps your wedding day and reminds you when the anniversary is near. Never forget again. 💍</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_jealousy.png" width="64"></td><td><b>Jealousy</b><br>Little eyes near the minimap open whenever someone looks at your spouse, and SOFI lets you know. (Just a tiny bit of jealousy, promise.)</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_reminder.png" width="64"></td><td><b>Remember</b><br>Keeps the day you got married and reminds you when your wedding anniversary is near. Never forget again. 💍</td></tr>
 </table>
 
 </td>
@@ -46,6 +46,8 @@ Eorzea is vast, and hearts have a way of getting lost in it. **SOFI** — the *S
 <img src="../assets/preview_settings.png" width="49%" alt="Settings (gear)">
 </p>
 <p align="center"><sub>Main menu · Settings (gear)</sub></p>
+
+<p align="center"><img src="../assets/eyes_closed.png" width="90"> &nbsp;➜&nbsp; <img src="../assets/eyes_open.png" width="90"><br><sub>Closed eyes: all calm · open eyes: someone is looking at your love</sub></p>
 
 ## 🕊️ Installation
 
@@ -68,7 +70,7 @@ https://raw.githubusercontent.com/yurammaruy/SOFI/main/repo.json
 ## 🍀 Good to know
 
 - Exact position is only available when your spouse is **near you** or **in your party**: that is what the game allows.
-- The game does not tell plugins your spouse's name or wedding date, so you enter them once in settings (there is a *Use current target* button).
+- The game does not tell plugins who your spouse is or when you got married. So target your spouse and click **Mark target** in settings, then enter the date you got married. Just once!
 - Third-party plugins are not officially allowed by Square Enix. Use at your own risk.
 
 ## 🌍 Languages

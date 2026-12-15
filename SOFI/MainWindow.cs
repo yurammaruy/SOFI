@@ -25,14 +25,13 @@ public sealed class MainWindow : Window
 
     private readonly Plugin plugin;
     private bool settings, minimized;
-    private string nameBuf;
     private float fs = 1f;
 
     public MainWindow(Plugin p) : base("SOFI###SOFIMain",
         ImGuiWindowFlags.NoTitleBar | ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse |
         ImGuiWindowFlags.NoBackground | ImGuiWindowFlags.NoResize | ImGuiWindowFlags.NoCollapse)
     {
-        plugin = p; nameBuf = p.Config.SpouseName;
+        plugin = p;
         SizeCondition = ImGuiCond.Always;
     }
 
@@ -223,9 +222,10 @@ public sealed class MainWindow : Window
             ImGui.TextColored(new Vector4(.7f, .2f, .3f, 1), "♥ " + Loc.T("settings"));
             ImGui.Spacing();
 
-            ImGui.SetNextItemWidth(260 * s);
-            if (ImGui.InputText(Loc.T("spouse_name"), ref nameBuf, 64)) { cfg.SpouseName = nameBuf.Trim(); cfg.Save(); }
-            if (ImGui.Button(Loc.T("use_target")) && sp.TargetName() is { } t) { nameBuf = t; cfg.SpouseName = t; cfg.Save(); }
+            ImGui.TextUnformatted(Loc.T("spouse_name") + ": ");
+            ImGui.SameLine();
+            ImGui.TextColored(new Vector4(.7f, .2f, .3f, 1), string.IsNullOrWhiteSpace(cfg.SpouseName) ? Loc.T("spouse_none") : cfg.SpouseName);
+            if (ImGui.Button(Loc.T("use_target"))) sp.MarkTarget();
             ImGui.Spacing();
 
             ImGui.TextUnformatted(Loc.T("wedding_date"));
@@ -246,6 +246,16 @@ public sealed class MainWindow : Window
             bool a = cfg.ShowWorldMarker; if (ImGui.Checkbox(Loc.T("opt_world_marker"), ref a)) { cfg.ShowWorldMarker = a; cfg.Save(); }
             bool b = cfg.SetMapFlag; if (ImGui.Checkbox(Loc.T("opt_map_flag"), ref b)) { cfg.SetMapFlag = b; cfg.Save(); }
             bool c = cfg.JealousyAlert; if (ImGui.Checkbox(Loc.T("opt_jealousy_alert"), ref c)) { cfg.JealousyAlert = c; cfg.Save(); }
+            bool he = cfg.ShowHudEyes; if (ImGui.Checkbox(Loc.T("opt_hud_eyes"), ref he)) { cfg.ShowHudEyes = he; cfg.Save(); }
+            if (cfg.ShowHudEyes)
+            {
+                float ex = cfg.EyesOffsetX, ey = cfg.EyesOffsetY, es = cfg.EyesScale;
+                ImGui.TextDisabled(Loc.T("opt_eyes_adjust"));
+                ImGui.SetNextItemWidth(110 * s); bool c1 = ImGui.SliderFloat("##ex", ref ex, -120f, 120f, "%.0f");
+                ImGui.SameLine(); ImGui.SetNextItemWidth(110 * s); bool c2 = ImGui.SliderFloat("##ey", ref ey, -120f, 120f, "%.0f");
+                ImGui.SameLine(); ImGui.SetNextItemWidth(110 * s); bool c3 = ImGui.SliderFloat("##es", ref es, .5f, 2.5f, "%.2f");
+                if (c1 || c2 || c3) { cfg.EyesOffsetX = ex; cfg.EyesOffsetY = ey; cfg.EyesScale = es; cfg.Save(); }
+            }
             bool e = cfg.ReminderEnabled; if (ImGui.Checkbox(Loc.T("opt_reminder"), ref e)) { cfg.ReminderEnabled = e; cfg.Save(); }
             ImGui.Separator();
 

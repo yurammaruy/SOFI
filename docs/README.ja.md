@@ -26,10 +26,10 @@
 ### 🌷 SOFI がふたりのためにすること
 
 <table>
-<tr><td width="72" align="center"><img src="../assets/icons/icon_locate.png" width="64"></td><td><b>探す</b><br>伴侶をマップに表示し、リアルタイムで追跡。ワールド上では小さな翼が頭上に浮かびます。</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_locate.png" width="64"></td><td><b>探す</b><br>伴侶をマップに表示し、リアルタイムで追跡。ワールド上ではハートのピンが頭上に浮かびます。</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_teleport.png" width="64"></td><td><b>テレポ</b><br>ワンクリックで、伴侶にいちばん近いエーテライトへ。</td></tr>
-<tr><td width="72" align="center"><img src="../assets/icons/icon_jealousy.png" width="64"></td><td><b>やきもち</b><br>伴侶を見ている人を表示して知らせます。（ほんの少しだけ、やきもちを。）</td></tr>
-<tr><td width="72" align="center"><img src="../assets/icons/icon_reminder.png" width="64"></td><td><b>覚える</b><br>結婚記念日を覚えておき、近づくとお知らせ。もう忘れません。</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_jealousy.png" width="64"></td><td><b>やきもち</b><br>誰かが伴侶を見ると、ミニマップ付近の小さな目が開いてお知らせします。（ほんの少しだけ、やきもちを。）</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_reminder.png" width="64"></td><td><b>覚える</b><br>ふたりが結婚した日を覚えておき、結婚記念日が近づくとお知らせ。もう忘れません。</td></tr>
 </table>
 
 </td>
@@ -46,6 +46,8 @@
 <img src="../assets/preview_settings.png" width="49%" alt="設定（歯車）">
 </p>
 <p align="center"><sub>メインメニュー · 設定（歯車）</sub></p>
+
+<p align="center"><img src="../assets/eyes_closed.png" width="90"> &nbsp;➜&nbsp; <img src="../assets/eyes_open.png" width="90"><br><sub>閉じた目：平和 · 開いた目：誰かが伴侶を見ています</sub></p>
 
 ## 🕊️ インストール
 
@@ -68,7 +70,7 @@ https://raw.githubusercontent.com/yurammaruy/SOFI/main/repo.json
 ## 🍀 ご注意
 
 - 正確な位置が分かるのは、伴侶が**近く**にいるか**パーティ内**にいる場合のみです（ゲームの仕様）。
-- 伴侶の名前と結婚日はゲームから取得できないため、設定で一度だけ入力します（*現在のターゲットを使用* ボタンあり）。
+- ゲームからは伴侶が誰か、いつ結婚したかを取得できません。伴侶をターゲットして設定の **ターゲットを登録** を押し、結婚した日を入力してください（最初の一度だけ）。
 - サードパーティ製プラグインはスクウェア・エニックスの公式な許可を受けていません。自己責任でご利用ください。
 
 ## 🌍 言語
