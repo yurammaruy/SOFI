@@ -26,7 +26,7 @@ Eorzea é enorme, e o coração da gente sempre acha um jeito de se perder nela.
 ### 🌷 O que o SOFI faz por vocês
 
 <table>
-<tr><td width="72" align="center"><img src="assets/icons/icon_locate.png" width="64"></td><td><b>Encontrar</b><br>Marca seu cônjuge no mapa e acompanha o movimento dele em tempo real, com um pin de coração flutuando sobre ele no mundo.</td></tr>
+<tr><td width="72" align="center"><img src="assets/icons/icon_locate.png" width="64"></td><td><b>Encontrar</b><br>Coloca o seu pin de coração no mapa do jogo, no lugar exato do seu cônjuge, e acompanha o movimento dele em tempo real.</td></tr>
 <tr><td width="72" align="center"><img src="assets/icons/icon_teleport.png" width="64"></td><td><b>Teleportar</b><br>Um clique e você vai para o éter mais próximo de quem você ama.</td></tr>
 <tr><td width="72" align="center"><img src="assets/icons/icon_jealousy.png" width="64"></td><td><b>Ciúme</b><br>Uns olhinhos perto do minimapa se abrem quando alguém olha para o seu cônjuge, e o SOFI te avisa. (Só um pouquinho de ciúme, prometo.)</td></tr>
 <tr><td width="72" align="center"><img src="assets/icons/icon_reminder.png" width="64"></td><td><b>Lembrar</b><br>Guarda o dia em que vocês se casaram e avisa quando o aniversário de casamento estiver chegando. Nunca mais esqueça. 💍</td></tr>

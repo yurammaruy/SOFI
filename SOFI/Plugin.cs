@@ -62,6 +62,10 @@ public sealed class Plugin : IDalamudPlugin
         {
             case "tp": Teleport.TeleportToSpouse(); break;
             case "find": Spouse.PushMapFlag(force: true); break;
+            case "debug":
+                overlay.DebugUsePlayer = !overlay.DebugUsePlayer;
+                Chat.Print($"[SOFI] debug {(overlay.DebugUsePlayer ? "ON — abra o mapa: o pin deve ficar sobre a SUA seta" : "OFF")} | {overlay.LastInfo}");
+                break;
             default: main.Toggle(); break;
         }
     }

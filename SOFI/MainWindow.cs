@@ -243,8 +243,9 @@ public sealed class MainWindow : Window
             if (ImGui.InputInt(Loc.T("opt_reminder_days"), ref days)) { cfg.ReminderDaysBefore = Math.Clamp(days, 0, 60); cfg.Save(); }
             ImGui.Separator();
 
-            bool a = cfg.ShowWorldMarker; if (ImGui.Checkbox(Loc.T("opt_world_marker"), ref a)) { cfg.ShowWorldMarker = a; cfg.Save(); }
-            bool b = cfg.SetMapFlag; if (ImGui.Checkbox(Loc.T("opt_map_flag"), ref b)) { cfg.SetMapFlag = b; cfg.Save(); }
+            bool a = cfg.ShowMapPin; if (ImGui.Checkbox(Loc.T("opt_map_pin"), ref a)) { cfg.ShowMapPin = a; cfg.Save(); }
+            bool wp = cfg.ShowWorldPin; if (ImGui.Checkbox(Loc.T("opt_world_marker"), ref wp)) { cfg.ShowWorldPin = wp; cfg.Save(); }
+            bool b = cfg.UseGameFlag; if (ImGui.Checkbox(Loc.T("opt_map_flag"), ref b)) { cfg.UseGameFlag = b; cfg.Save(); }
             bool c = cfg.JealousyAlert; if (ImGui.Checkbox(Loc.T("opt_jealousy_alert"), ref c)) { cfg.JealousyAlert = c; cfg.Save(); }
             bool he = cfg.ShowHudEyes; if (ImGui.Checkbox(Loc.T("opt_hud_eyes"), ref he)) { cfg.ShowHudEyes = he; cfg.Save(); }
             if (cfg.ShowHudEyes)

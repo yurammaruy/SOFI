@@ -102,7 +102,7 @@ public sealed class SpouseService
     /// <summary>Atualiza a bandeira do mapa do jogo com a posição do cônjuge (aprox. 1x/seg).</summary>
     public unsafe void PushMapFlag(bool force)
     {
-        if (!force && !(config.Tracking && config.SetMapFlag)) return;
+        if (!force && !(config.Tracking && config.UseGameFlag)) return;
         if (Source is not (SpouseSource.Nearby or SpouseSource.Party)) return;
         if (!force && DateTime.UtcNow < nextFlag) return;
         nextFlag = DateTime.UtcNow.AddSeconds(1);

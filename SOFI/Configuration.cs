@@ -21,8 +21,9 @@ public sealed class Configuration : IPluginConfiguration
     public float WindowScale { get; set; } = 0.75f;
     public uint LastJobId { get; set; } = 0;             // última classe vista do cônjuge
 
-    public bool ShowWorldMarker { get; set; } = true;   // asa flutuando sobre o cônjuge
-    public bool SetMapFlag { get; set; } = true;        // marcador no mapa do jogo
+    public bool ShowMapPin { get; set; } = true;        // pin de coração NO MAPA DO JOGO (janela de mapa)
+    public bool ShowWorldPin { get; set; } = false;     // opcional: pin sobre o cônjuge no mundo (desligado)
+    public bool UseGameFlag { get; set; } = false;      // opcional: bandeira padrão do jogo (aparece no minimapa)
     public bool JealousyEnabled { get; set; } = true;
     public bool JealousyAlert { get; set; } = true;
     public bool ReminderEnabled { get; set; } = true;

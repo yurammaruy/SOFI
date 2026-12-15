@@ -26,7 +26,7 @@ Eorzea is vast, and hearts have a way of getting lost in it. **SOFI** — the *S
 ### 🌷 What SOFI does for you two
 
 <table>
-<tr><td width="72" align="center"><img src="../assets/icons/icon_locate.png" width="64"></td><td><b>Find</b><br>Marks your spouse on the map and follows them in real time, with a little heart pin floating above them in the world.</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_locate.png" width="64"></td><td><b>Find</b><br>Places your heart pin on the game map, right where your spouse is, and follows them in real time.</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_teleport.png" width="64"></td><td><b>Teleport</b><br>One click and you are at the aetheryte closest to the one you love.</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_jealousy.png" width="64"></td><td><b>Jealousy</b><br>Little eyes near the minimap open whenever someone looks at your spouse, and SOFI lets you know. (Just a tiny bit of jealousy, promise.)</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_reminder.png" width="64"></td><td><b>Remember</b><br>Keeps the day you got married and reminds you when your wedding anniversary is near. Never forget again. 💍</td></tr>

@@ -26,7 +26,7 @@
 ### 🌷 SOFI がふたりのためにすること
 
 <table>
-<tr><td width="72" align="center"><img src="../assets/icons/icon_locate.png" width="64"></td><td><b>探す</b><br>伴侶をマップに表示し、リアルタイムで追跡。ワールド上ではハートのピンが頭上に浮かびます。</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_locate.png" width="64"></td><td><b>探す</b><br>ゲームのマップ上の伴侶がいる場所にハートのピンを置き、リアルタイムで追跡します。</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_teleport.png" width="64"></td><td><b>テレポ</b><br>ワンクリックで、伴侶にいちばん近いエーテライトへ。</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_jealousy.png" width="64"></td><td><b>やきもち</b><br>誰かが伴侶を見ると、ミニマップ付近の小さな目が開いてお知らせします。（ほんの少しだけ、やきもちを。）</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_reminder.png" width="64"></td><td><b>覚える</b><br>ふたりが結婚した日を覚えておき、結婚記念日が近づくとお知らせ。もう忘れません。</td></tr>

@@ -26,6 +26,8 @@ public static class Loc
     {
         ["pt-BR"] = new()
         {
+            ["map_player"] = "Você",
+            ["opt_map_pin"] = "Mostrar o pin do cônjuge no mapa do jogo",
             ["spouse_set"] = "Cônjuge definido: {0}",
             ["need_target"] = "Selecione seu cônjuge como alvo primeiro.",
             ["spouse_none"] = "(nenhum — marque seu alvo)",
@@ -60,12 +62,14 @@ public static class Loc
             ["days_until"] = "Faltam {0} dia(s) para o aniversário de casamento!",
             ["anniversary_today"] = "Hoje é o aniversário de casamento de vocês — {0} ano(s) juntos!",
             ["together"] = "{0} dia(s) juntos", ["no_date"] = "Informe a data em que se casaram.",
-            ["opt_world_marker"] = "Marcador sobre o cônjuge no mundo", ["opt_map_flag"] = "Marcar cônjuge no mapa",
+            ["opt_world_marker"] = "Também mostrar o pin sobre o cônjuge no mundo (opcional)", ["opt_map_flag"] = "Também usar a bandeira do jogo (aparece no minimapa)",
             ["opt_jealousy"] = "Ativar função ciúme", ["opt_jealousy_alert"] = "Alertar quando alguém olhar",
             ["opt_reminder"] = "Lembrete de aniversário de casamento", ["opt_reminder_days"] = "Avisar com antecedência (dias)",
         },
         ["en"] = new()
         {
+            ["map_player"] = "You",
+            ["opt_map_pin"] = "Show the spouse pin on the game map",
             ["spouse_set"] = "Spouse set: {0}",
             ["need_target"] = "Target your spouse first.",
             ["spouse_none"] = "(none — mark your target)",
@@ -100,12 +104,14 @@ public static class Loc
             ["days_until"] = "{0} day(s) until your wedding anniversary!",
             ["anniversary_today"] = "Today is your wedding anniversary — {0} year(s) together!",
             ["together"] = "{0} day(s) together", ["no_date"] = "Enter the date you got married.",
-            ["opt_world_marker"] = "Marker above spouse in the world", ["opt_map_flag"] = "Flag spouse on the map",
+            ["opt_world_marker"] = "Also show the pin above the spouse in the world (optional)", ["opt_map_flag"] = "Also use the game's flag (shows on the minimap)",
             ["opt_jealousy"] = "Enable jealousy", ["opt_jealousy_alert"] = "Alert when someone looks",
             ["opt_reminder"] = "Wedding anniversary reminder", ["opt_reminder_days"] = "Notify in advance (days)",
         },
         ["ja"] = new()
         {
+            ["map_player"] = "あなた",
+            ["opt_map_pin"] = "ゲームのマップに伴侶のピンを表示",
             ["spouse_set"] = "伴侶を登録しました：{0}",
             ["need_target"] = "先に伴侶をターゲットしてください。",
             ["spouse_none"] = "（未設定 — ターゲットを登録）",
@@ -140,12 +146,14 @@ public static class Loc
             ["days_until"] = "結婚記念日まであと{0}日！",
             ["anniversary_today"] = "今日は結婚記念日です — {0}年目！",
             ["together"] = "{0}日間一緒", ["no_date"] = "結婚した日を入力してください。",
-            ["opt_world_marker"] = "ワールド上の伴侶マーカー", ["opt_map_flag"] = "マップに伴侶を表示",
+            ["opt_world_marker"] = "ワールド上の伴侶の頭上にもピンを表示（任意）", ["opt_map_flag"] = "ゲームの旗も使用（ミニマップにも表示）",
             ["opt_jealousy"] = "やきもち機能", ["opt_jealousy_alert"] = "見られたら通知",
             ["opt_reminder"] = "結婚記念日リマインダー", ["opt_reminder_days"] = "事前通知（日数）",
         },
         ["de"] = new()
         {
+            ["map_player"] = "Du",
+            ["opt_map_pin"] = "Partner-Pin auf der Spielkarte anzeigen",
             ["spouse_set"] = "Partner festgelegt: {0}",
             ["need_target"] = "Wähle zuerst deinen Partner als Ziel.",
             ["spouse_none"] = "(keiner — Ziel markieren)",
@@ -180,12 +188,14 @@ public static class Loc
             ["days_until"] = "Noch {0} Tag(e) bis zum Hochzeitstag!",
             ["anniversary_today"] = "Heute ist euer Hochzeitstag — {0} Jahr(e) zusammen!",
             ["together"] = "{0} Tag(e) zusammen", ["no_date"] = "Gib das Datum eurer Hochzeit ein.",
-            ["opt_world_marker"] = "Markierung über dem Partner", ["opt_map_flag"] = "Partner auf der Karte markieren",
+            ["opt_world_marker"] = "Pin auch über dem Partner in der Welt zeigen (optional)", ["opt_map_flag"] = "Auch die Spielflagge nutzen (erscheint auf der Minikarte)",
             ["opt_jealousy"] = "Eifersucht aktivieren", ["opt_jealousy_alert"] = "Warnen, wenn jemand schaut",
             ["opt_reminder"] = "Erinnerung an den Hochzeitstag", ["opt_reminder_days"] = "Vorwarnung (Tage)",
         },
         ["fr"] = new()
         {
+            ["map_player"] = "Vous",
+            ["opt_map_pin"] = "Afficher l'épingle de l'époux(se) sur la carte du jeu",
             ["spouse_set"] = "Époux(se) défini(e) : {0}",
             ["need_target"] = "Ciblez d'abord votre époux(se).",
             ["spouse_none"] = "(aucun — marquez votre cible)",
@@ -220,7 +230,7 @@ public static class Loc
             ["days_until"] = "Plus que {0} jour(s) avant l'anniversaire de mariage !",
             ["anniversary_today"] = "Aujourd'hui, c'est votre anniversaire de mariage — {0} an(s) ensemble !",
             ["together"] = "{0} jour(s) ensemble", ["no_date"] = "Saisissez la date de votre mariage.",
-            ["opt_world_marker"] = "Marqueur au-dessus de l'époux(se)", ["opt_map_flag"] = "Marquer l'époux(se) sur la carte",
+            ["opt_world_marker"] = "Afficher aussi l'épingle au-dessus de l'époux(se) dans le monde (facultatif)", ["opt_map_flag"] = "Utiliser aussi le drapeau du jeu (visible sur la minicarte)",
             ["opt_jealousy"] = "Activer la jalousie", ["opt_jealousy_alert"] = "Alerter quand quelqu'un regarde",
             ["opt_reminder"] = "Rappel d'anniversaire de mariage", ["opt_reminder_days"] = "Prévenir à l'avance (jours)",
         },
