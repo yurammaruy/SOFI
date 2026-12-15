@@ -1,33 +1,34 @@
 name: Release
 on:
   push:
-    tags: ["v*", "[0-9]*"]        # aceita v0.1.0 e também 0.1.0.0
-  workflow_dispatch:               # permite rodar manualmente em Actions → Release → Run workflow
+    tags: ["v*", "[0-9]*"]
+  workflow_dispatch:
     inputs:
       tag:
-        description: "Tag da release (ex.: v0.1.0)"
+        description: "Tag da release (ex.: v0.1.2)"
         required: true
-        default: "v0.1.0"
+        default: "v0.1.2"
 permissions:
   contents: write
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: windows-2022           # mesmo runner do SamplePlugin oficial
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
-        with: { dotnet-version: "10.0.x" }   # use a versão exigida pelo Dalamud atual
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with: { dotnet-version: "10.0.x" }
       - name: Baixar Dalamud
         shell: pwsh
         run: |
-          Invoke-WebRequest https://goatcorp.github.io/dalamud-distrib/latest.zip -OutFile latest.zip
-          Expand-Archive latest.zip -DestinationPath "$env:APPDATA\XIVLauncher\addon\Hooks\dev"
+          Invoke-WebRequest -Uri https://goatcorp.github.io/dalamud-distrib/latest.zip -OutFile latest.zip
+          Expand-Archive -Force latest.zip "$env:AppData\XIVLauncher\addon\Hooks\dev"
       - name: Build
-        run: dotnet build SOFI/SOFI.csproj -c Release
-      - name: Conferir pacote
+        run: dotnet build SOFI/SOFI.csproj --configuration Release
+      - name: Localizar pacote
         shell: pwsh
-        run: Get-ChildItem SOFI/bin/Release/SOFI/latest.zip
+        run: Get-ChildItem -Recurse SOFI/bin -Filter latest.zip | Select-Object FullName
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
-          files: SOFI/bin/Release/SOFI/latest.zip
+          files: SOFI/bin/**/latest.zip
+          fail_on_unmatched_files: true

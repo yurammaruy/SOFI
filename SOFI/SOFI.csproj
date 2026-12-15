@@ -1,5 +1,5 @@
-<Project Sdk="Dalamud.NET.Sdk/13.0.0">
-  <!-- Ajuste a versão do SDK para a atual (https://github.com/goatcorp/Dalamud.NET.Sdk) -->
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <!-- Mesma versão do SamplePlugin oficial da goatcorp -->
   <PropertyGroup>
     <Version>0.1.0.0</Version>
     <Description>SOFI - Significant Other Finder Interface</Description>
