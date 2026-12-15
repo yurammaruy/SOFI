@@ -5,30 +5,82 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag da release (ex.: v0.1.2)"
+        description: "Tag da release (ex.: v0.1.7)"
         required: true
-        default: "v0.1.2"
+        default: "v0.1.7"
 permissions:
   contents: write
 jobs:
   build:
-    runs-on: windows-2022           # mesmo runner do SamplePlugin oficial
+    runs-on: windows-2022
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+      apilevel: ${{ steps.pkg.outputs.apilevel }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-dotnet@v5
         with: { dotnet-version: "10.0.x" }
+
+      # A versão do plugin vem da TAG (v0.1.7 -> 0.1.7.0). É isso que o Dalamud compara para oferecer a atualização.
+      - name: Versão a partir da tag
+        id: ver
+        shell: pwsh
+        run: |
+          $tag = "${{ inputs.tag || github.ref_name }}"
+          $p = $tag.TrimStart('v','V').Split('.')
+          while ($p.Count -lt 4) { $p += '0' }
+          $v = ($p[0..3]) -join '.'
+          "version=$v" >> $env:GITHUB_OUTPUT
+          Write-Host "Versão: $v"
+
       - name: Baixar Dalamud
         shell: pwsh
         run: |
           Invoke-WebRequest -Uri https://goatcorp.github.io/dalamud-distrib/latest.zip -OutFile latest.zip
           Expand-Archive -Force latest.zip "$env:AppData\XIVLauncher\addon\Hooks\dev"
+
       - name: Build
-        run: dotnet build SOFI/SOFI.csproj --configuration Release
-      - name: Localizar pacote
+        run: dotnet build SOFI/SOFI.csproj --configuration Release -p:Version=${{ steps.ver.outputs.version }}
+
+      - name: Conferir pacote
+        id: pkg
         shell: pwsh
-        run: Get-ChildItem -Recurse SOFI/bin -Filter latest.zip | Select-Object FullName
+        run: |
+          $zip = Get-ChildItem -Recurse SOFI/bin -Filter latest.zip | Select-Object -First 1
+          Expand-Archive -Force $zip.FullName -DestinationPath chk
+          $m = Get-Content chk/SOFI.json -Raw | ConvertFrom-Json
+          Write-Host "Pacote: $($zip.FullName) | AssemblyVersion=$($m.AssemblyVersion) | DalamudApiLevel=$($m.DalamudApiLevel)"
+          "apilevel=$($m.DalamudApiLevel)" >> $env:GITHUB_OUTPUT
+
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
           files: SOFI/bin/**/latest.zip
           fail_on_unmatched_files: true
+
+  # Atualiza o repo.json no main com a nova versão: sem isso o Dalamud não enxerga a atualização.
+  update-repo:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Atualizar repo.json
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+          APILEVEL: ${{ needs.build.outputs.apilevel }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time
+          d = json.load(open('repo.json', encoding='utf-8'))
+          d[0]['AssemblyVersion'] = os.environ['VERSION']
+          if os.environ.get('APILEVEL', '').isdigit():
+              d[0]['DalamudApiLevel'] = int(os.environ['APILEVEL'])
+          d[0]['LastUpdate'] = int(time.time())
+          json.dump(d, open('repo.json', 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repo.json
+          git diff --cached --quiet || (git commit -m "repo.json: v$VERSION" && git push origin HEAD:main)
