@@ -3,7 +3,7 @@
     "Author": "yurammaruy",
     "Name": "SOFI",
     "InternalName": "SOFI",
-    "AssemblyVersion": "0.1.9.0",
+    "AssemblyVersion": "0.2.0.0",
     "Description": "SOFI (Significant Other Finder Interface) foi feito só para o seu cônjuge.\n\n• Pin de coração no mapa do jogo, acompanhando seu cônjuge em tempo real.\n• Teleporte para o éter já liberado mais próximo dele (usa a Lista de Amigos quando ele está em outra área).\n• Olhinhos perto do minimapa: abrem quando alguém olha para o seu cônjuge (ou quando ele olha para outra pessoa). Clique neles para ver os nomes.\n• Aniversário de casamento: guarda a data em que vocês se casaram e avisa quando o aniversário estiver chegando.\n• Registro de casamento: clique no coração do menu para gerar uma imagem com a data e as assinaturas de vocês dois e salvá-la na Área de Trabalho.\n• Português (padrão), English, 日本語, Deutsch e Français.\n\nEnglish: made only for your spouse. A heart pin on the game map that follows them in real time, teleport to the nearest aetheryte you have unlocked, jealousy eyes near the minimap, wedding anniversary reminders, and a keepsake marriage certificate image saved to your Desktop.",
     "Punchline": "Encontre seu amor em Eorzea.",
     "RepoUrl": "https://github.com/yurammaruy/SOFI",
@@ -26,7 +26,7 @@
     "DownloadLinkInstall": "https://github.com/yurammaruy/SOFI/releases/latest/download/latest.zip",
     "DownloadLinkUpdate": "https://github.com/yurammaruy/SOFI/releases/latest/download/latest.zip",
     "DownloadLinkTesting": "https://github.com/yurammaruy/SOFI/releases/latest/download/latest.zip",
-    "LastUpdate": 1797419761,
+    "LastUpdate": 1797451995,
     "DownloadCount": 0,
     "DalamudApiLevel": 15
   }
