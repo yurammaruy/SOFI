@@ -30,7 +30,7 @@ public sealed class Configuration : IPluginConfiguration
     public int ReminderDaysBefore { get; set; } = 3;
     public string LastReminderDate { get; set; } = "";
 
-    public int MapPinMode { get; set; } = 0;                // 0 auto · 1 absoluto · 2 ancorado na seta do jogador
+    public float MapKRatio { get; set; } = 0f;              // escala do mapa aprendida pela calibração (acelera as próximas vezes)
     public bool EyesWhenSpouseLooks { get; set; } = true;  // olhinhos também abrem se o cônjuge olhar para outra pessoa
     public bool ShowHudEyes { get; set; } = true;       // olhinhos perto do minimapa (ciúme)
     public float EyesOffsetX { get; set; } = 0f;

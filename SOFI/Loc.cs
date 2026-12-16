@@ -34,6 +34,9 @@ public static class Loc
     {
         ["pt-BR"] = new()
         {
+            ["pin_need_near"] = "SOFI: o pin aparece quando seu cônjuge está perto de você ou no seu grupo.",
+            ["pin_calibrating"] = "SOFI: mova o mouse sobre o mapa para alinhar o pin.",
+            ["pin_unavailable"] = "Não foi possível ler o mapa do jogo ({0}).",
             ["tip_certificate"] = "Criar o registro de casamento e salvar na Área de Trabalho",
             ["cert_generating"] = "Criando o registro de casamento…",
             ["cert_saved"] = "Registro de casamento salvo na Área de Trabalho: {0}",
@@ -86,6 +89,9 @@ public static class Loc
         },
         ["en"] = new()
         {
+            ["pin_need_near"] = "SOFI: the pin shows when your spouse is near you or in your party.",
+            ["pin_calibrating"] = "SOFI: move the mouse over the map to align the pin.",
+            ["pin_unavailable"] = "Could not read the game map ({0}).",
             ["tip_certificate"] = "Create the marriage certificate and save it to your Desktop",
             ["cert_generating"] = "Creating the marriage certificate…",
             ["cert_saved"] = "Marriage certificate saved to your Desktop: {0}",
@@ -138,6 +144,9 @@ public static class Loc
         },
         ["ja"] = new()
         {
+            ["pin_need_near"] = "SOFI：伴侶が近くにいるかパーティ内にいるときにピンが表示されます。",
+            ["pin_calibrating"] = "SOFI：マップ上でマウスを動かすとピンが調整されます。",
+            ["pin_unavailable"] = "ゲームのマップを読み取れませんでした（{0}）。",
             ["tip_certificate"] = "結婚証明書を作成してデスクトップに保存",
             ["cert_generating"] = "結婚証明書を作成中…",
             ["cert_saved"] = "結婚証明書をデスクトップに保存しました：{0}",
@@ -190,6 +199,9 @@ public static class Loc
         },
         ["de"] = new()
         {
+            ["pin_need_near"] = "SOFI: Der Pin erscheint, wenn dein Partner in der Nähe oder in deiner Gruppe ist.",
+            ["pin_calibrating"] = "SOFI: Bewege die Maus über die Karte, um den Pin auszurichten.",
+            ["pin_unavailable"] = "Die Spielkarte konnte nicht gelesen werden ({0}).",
             ["tip_certificate"] = "Eheurkunde erstellen und auf dem Desktop speichern",
             ["cert_generating"] = "Eheurkunde wird erstellt…",
             ["cert_saved"] = "Eheurkunde auf dem Desktop gespeichert: {0}",
@@ -242,6 +254,9 @@ public static class Loc
         },
         ["fr"] = new()
         {
+            ["pin_need_near"] = "SOFI : l’épingle apparaît quand votre époux(se) est près de vous ou dans votre groupe.",
+            ["pin_calibrating"] = "SOFI : déplacez la souris sur la carte pour aligner l’épingle.",
+            ["pin_unavailable"] = "Impossible de lire la carte du jeu ({0}).",
             ["tip_certificate"] = "Créer le certificat de mariage et l'enregistrer sur le Bureau",
             ["cert_generating"] = "Création du certificat de mariage…",
             ["cert_saved"] = "Certificat de mariage enregistré sur le Bureau : {0}",

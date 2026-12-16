@@ -212,7 +212,7 @@ public sealed class MainWindow : Window
                 case 0:
                     cfg.Tracking = !cfg.Tracking; cfg.Save();
                     if (cfg.Tracking && sp.Source is not (SpouseSource.Nearby or SpouseSource.Party))
-                        Plugin.Chat.Print("[SOFI] " + Loc.T(string.IsNullOrWhiteSpace(cfg.SpouseName) ? "no_spouse" : sp.Source == SpouseSource.OtherZone ? "status_other_zone" : "status_unknown"));
+                        Plugin.Chat.Print("[SOFI] " + Loc.T(string.IsNullOrWhiteSpace(cfg.SpouseName) ? "no_spouse" : "pin_need_near"));
                     break;
                 case 1: plugin.Teleport.TeleportToSpouse(); break;
                 case 2: cfg.JealousyEnabled = !cfg.JealousyEnabled; cfg.Save(); break;

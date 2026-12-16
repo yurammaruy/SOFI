@@ -72,9 +72,8 @@ public sealed class Plugin : IDalamudPlugin
             case "tp": Teleport.TeleportToSpouse(); break;
             case "find": Spouse.PushMapFlag(force: true); break;
             case "debug":
-                overlay.DebugMode = (overlay.DebugMode + 1) % 4;   // 0 off · 1 auto · 2 absoluto · 3 âncora
-                if (overlay.DebugMode > 0) { Config.MapPinMode = overlay.DebugMode - 1; Config.Save(); }
-                Chat.Print($"[SOFI] debug {(new[] { "OFF", "ON auto", "ON absoluto", "ON âncora" })[overlay.DebugMode]} — abra o mapa (M): o pin deve ficar sobre a SUA seta | {overlay.LastInfo}");
+                overlay.DebugMode = overlay.DebugMode == 0 ? 1 : 0;
+                Chat.Print($"[SOFI] debug {(overlay.DebugMode > 0 ? "ON — abra o mapa (M) e mova o mouse sobre ele: o pin deve ficar sobre a SUA seta" : "OFF")} | {overlay.LastInfo}");
                 break;
             default: main.Toggle(); break;
         }

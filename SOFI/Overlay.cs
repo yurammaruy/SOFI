@@ -85,77 +85,77 @@ public sealed unsafe class Overlay : IDisposable
 
     // ------------------------------------------------------------------
     // PIN NO MAPA DO JOGO (janela "AreaMap")
-    //   pixel do mapa = (mundo + offset) * (sizeFactor/100) + 1024            (mapa de 2048 px)
-    //   Modo ABSOLUTO : tela = ScreenX/Y da imagem do mapa + pixel * escala
-    //   Modo ÂNCORA   : tela = centro da seta do jogador + (pixel − pixel do jogador) * escala
-    //   AUTO          : usa o absoluto; se ele discordar da seta do jogador, usa a âncora.
+    //   pixel do mapa = (mundo + offset) * (sizeFactor/100) + 1024               (mapa de 2048 px)
+    //   tela          = origem do nó da imagem do mapa + delta + pixel * k
+    //   k e delta são APRENDIDOS com o cursor (MapCalibrator); antes disso o pin aparece semitransparente (estimado).
     // ------------------------------------------------------------------
-    /// <summary>/sofi debug: 0 desligado · 1 auto · 2 absoluto · 3 âncora. Com debug ligado o pin vai sobre VOCÊ.</summary>
+    /// <summary>/sofi debug: liga/desliga. Com debug ligado o pin vai sobre VOCÊ (a seta do jogo) para conferir o alinhamento.</summary>
     public int DebugMode { get; set; }
     public string LastInfo { get; private set; } = "";
+    private readonly MapCalibrator cal = new();
+    private string lastReported = ""; private DateTime nextReport = DateTime.MinValue;
 
-    private struct MapProj
+    private struct MapView
     {
-        public Vector2 Pin, ClipMin, ClipMax, PlayerAbs, Cone;
-        public bool HasCone;
-        public float Scale;
+        public Vector2 Origin, ClipMin, ClipMax, MouseCoord;
+        public float KFallback, UiScale, MapScale, Sc, OffX, OffY;
+        public string Key;
     }
 
     private static Vector2 PxOf(Vector3 v, float offX, float offY, float sc) =>
         new((v.X + offX) * sc + 1024f, (v.Z + offY) * sc + 1024f);
 
-    private bool Project(Vector3 world, out MapProj r)
+    private static Vector2 CoordToPx(Vector2 c, float sc) =>
+        new((c.X - 1f) * 2048f * sc / 41f, (c.Y - 1f) * 2048f * sc / 41f);
+
+    /// <summary>Lê a janela de mapa. closed=true → mapa fechado (nada a fazer, sem aviso).</summary>
+    private bool TryGetView(out MapView v, out bool closed, out string reason)
     {
-        r = default;
-        var me = Plugin.Objects.LocalPlayer;
-        if (me == null) return false;
+        v = default; closed = false; reason = "";
         var ptr = Plugin.GameGui.GetAddonByName("AreaMap");
-        if (ptr.Address == nint.Zero) { LastInfo = "AreaMap não encontrado"; return false; }
+        if (ptr.Address == nint.Zero) { closed = true; return false; }
         var addon = (AddonAreaMap*)ptr.Address;
-        if (!addon->IsVisible || addon->RootNode == null) { LastInfo = "mapa fechado"; return false; }
+        if (!addon->IsVisible || addon->RootNode == null) { closed = true; return false; }
         var comp = addon->ComponentMap;
-        if (comp == null || comp->BaseMapImage == null) { LastInfo = "sem imagem do mapa"; return false; }
+        if (comp == null || comp->BaseMapImage == null) { reason = "sem imagem do mapa"; return false; }
         var agent = AgentMap.Instance();
-        if (agent == null) return false;
+        if (agent == null) { reason = "agente do mapa indisponível"; return false; }
         if (agent->SelectedMapId != Plugin.ClientState.MapId)
-        { LastInfo = $"mapa aberto ({agent->SelectedMapId}) não é o da sua área ({Plugin.ClientState.MapId})"; return false; }
+        { reason = "o mapa aberto não é o da sua área"; return false; }
 
-        float sc = agent->SelectedMapSizeFactor / 100f, offX = agent->SelectedOffsetX, offY = agent->SelectedOffsetY;
         var node = (AtkResNode*)comp->BaseMapImage;
-        float kx = node->Transform.M11, ky = node->Transform.M22, nw = node->Width, nh = node->Height;
-        if (nw <= 0 || nh <= 0 || kx == 0 || ky == 0) { LastInfo = "geometria inválida"; return false; }
-        var k = new Vector2(kx * nw / 2048f, ky * nh / 2048f);           // pixels de tela por pixel de mapa
-        var origin = new Vector2(node->ScreenX, node->ScreenY);
+        float ui = MathF.Max(addon->Scale, .01f);
+        v.UiScale = ui;
+        v.MapScale = comp->MapScale;
+        v.Sc = agent->SelectedMapSizeFactor / 100f;
+        v.OffX = agent->SelectedOffsetX; v.OffY = agent->SelectedOffsetY;
+        v.Origin = new Vector2(node->ScreenX, node->ScreenY);
 
-        var mePx = PxOf(me.Position, offX, offY, sc);
-        var wPx = PxOf(world, offX, offY, sc);
-        r.Scale = addon->Scale;
-        r.PlayerAbs = origin + mePx * k;
+        // estimativa inicial de k (antes da calibração)
+        float kt = node->Transform.M11 > 0 && node->Width > 0 ? node->Transform.M11 * node->Width / 2048f : 0f;
+        v.KFallback = kt > 0 ? kt : MathF.Max(comp->MapScale, .01f) * ui;
 
-        if (comp->PlayerCone != null)
-        {
-            var c = (AtkResNode*)comp->PlayerCone;
-            float cw = c->Width * c->Transform.M11, ch = c->Height * c->Transform.M22;
-            if (cw > 0 && ch > 0) { r.Cone = new Vector2(c->ScreenX + cw / 2, c->ScreenY + ch / 2); r.HasCone = true; }
-        }
-
-        int mode = config.MapPinMode;
-        bool useCone = mode switch
-        {
-            1 => false,
-            2 => r.HasCone,
-            _ => r.HasCone && Vector2.Distance(r.PlayerAbs, r.Cone) > 40f * MathF.Max(r.Scale, .8f),
-        };
-        r.Pin = useCone ? r.Cone + (wPx - mePx) * k : origin + wPx * k;
-
-        // recorte = área da janela do mapa
-        float aw = addon->RootNode->Width * addon->Scale, ah = addon->RootNode->Height * addon->Scale;
-        r.ClipMin = new Vector2(addon->X, addon->Y); r.ClipMax = r.ClipMin + new Vector2(aw, ah);
-
-        LastInfo = $"modo={(useCone ? "âncora" : "absoluto")} (config {mode}) mapa={agent->SelectedMapId} sf={agent->SelectedMapSizeFactor} " +
-                   $"nó={nw:F0}x{nh:F0} k=({k.X:F3},{k.Y:F3}) jogadorAbs=({r.PlayerAbs.X:F0},{r.PlayerAbs.Y:F0}) " +
-                   $"seta=({(r.HasCone ? r.Cone.X.ToString("F0") : "-")},{(r.HasCone ? r.Cone.Y.ToString("F0") : "-")}) pin=({r.Pin.X:F0},{r.Pin.Y:F0})";
+        float aw = addon->RootNode->Width * ui, ah = addon->RootNode->Height * ui;
+        v.ClipMin = new Vector2(addon->X, addon->Y); v.ClipMax = v.ClipMin + new Vector2(aw, ah);
+        v.MouseCoord = new Vector2(addon->MouseXInteger + addon->MouseXDecimal / 100f, addon->MouseYInteger + addon->MouseYDecimal / 100f);
+        v.Key = $"{agent->SelectedMapId}|{comp->MapScale:F3}|{ui:F3}|{aw:F0}x{ah:F0}";
         return true;
+    }
+
+    private void Report(string text)
+    {
+        if (text == lastReported && DateTime.UtcNow < nextReport) return;
+        lastReported = text; nextReport = DateTime.UtcNow.AddSeconds(20);
+        Plugin.Chat.PrintError("[SOFI] " + Loc.T("pin_unavailable", text));
+    }
+
+    private static void StatusText(ImDrawListPtr dl, MapView v, string text)
+    {
+        var pos = v.ClipMin + new Vector2(14, 46) * MathF.Max(v.UiScale, .8f);
+        dl.PushClipRect(v.ClipMin, v.ClipMax, true);
+        dl.AddText(pos + new Vector2(1, 1), ImGui.ColorConvertFloat4ToU32(new Vector4(0, 0, 0, .8f)), text);
+        dl.AddText(pos, ImGui.ColorConvertFloat4ToU32(new Vector4(1f, .82f, .88f, 1f)), text);
+        dl.PopClipRect();
     }
 
     private void DrawGameMapPin()
@@ -163,28 +163,67 @@ public sealed unsafe class Overlay : IDisposable
         var me = Plugin.Objects.LocalPlayer;
         if (me == null) return;
         bool dbg = DebugMode > 0;
-        if (!dbg && (!config.Tracking || !config.ShowMapPin || spouse.Source is not (SpouseSource.Nearby or SpouseSource.Party))) return;
-        if (!Project(dbg ? me.Position : spouse.Position, out var r)) return;
+        if (!dbg && !(config.Tracking && config.ShowMapPin)) return;
+
+        if (!TryGetView(out var v, out var closed, out var reason))
+        {
+            if (!closed) { LastInfo = reason; Report(reason); }
+            else LastInfo = "mapa fechado";
+            return;
+        }
+
+        var dl = ImGui.GetBackgroundDrawList();
+
+        // 1) calibração com o cursor: o jogo diz a coordenada do mapa sob o mouse; o ImGui diz onde o mouse está na tela
+        cal.Select(v.Key);
+        var mouse = ImGui.GetMousePos();
+        bool inside = mouse.X >= v.ClipMin.X && mouse.X <= v.ClipMax.X && mouse.Y >= v.ClipMin.Y && mouse.Y <= v.ClipMax.Y;
+        if (inside && !ImGui.GetIO().WantCaptureMouse && v.MouseCoord.X > 0.5f && v.MouseCoord.Y > 0.5f)
+            cal.Add(CoordToPx(v.MouseCoord, v.Sc), mouse, v.Origin, v.MouseCoord);
+
+        // 2) só há onde colocar o pin se o cônjuge está perto ou no grupo (limite do jogo)
+        bool hasTarget = dbg || spouse.Source is SpouseSource.Nearby or SpouseSource.Party;
+        if (!hasTarget)
+        {
+            LastInfo = "cônjuge não está perto nem no grupo";
+            StatusText(dl, v, Loc.T("pin_need_near"));
+            return;
+        }
+
+        // 3) posição do pin na tela
+        var world = dbg ? me.Position : spouse.Position;
+        var p = PxOf(world, v.OffX, v.OffY, v.Sc);
+        bool ok = cal.Calibrated;
+        float k; Vector2 delta;
+        if (ok)
+        {
+            k = cal.K; delta = cal.Delta;
+            float ratio = k / MathF.Max(v.MapScale * v.UiScale, .0001f);
+            if (MathF.Abs(ratio - config.MapKRatio) > .01f * ratio) { config.MapKRatio = ratio; config.Save(); }
+        }
+        else
+        {
+            k = config.MapKRatio > 0 ? config.MapKRatio * v.MapScale * v.UiScale : v.KFallback; delta = Vector2.Zero;
+        }
+        var pin = v.Origin + delta + p * k;
+
+        LastInfo = $"calibrado={ok} amostras={cal.Count} k={k:F3} (estimado {v.KFallback:F3}) delta=({delta.X:F1},{delta.Y:F1}) rms={cal.Rms:F1} " +
+                   $"nó=({v.Origin.X:F0},{v.Origin.Y:F0}) px=({p.X:F0},{p.Y:F0}) pin=({pin.X:F0},{pin.Y:F0}) fonte={spouse.Source}";
 
         var tex = Res.Get("map_marker.png").GetWrapOrEmpty();
-        var dl = ImGui.GetBackgroundDrawList();
-        float ui = MathF.Max(r.Scale, .8f);
-        float size = 34f * ui;
+        float uis = MathF.Max(v.UiScale, .8f), size = 34f * uis;
         float t = .5f + .5f * MathF.Sin((float)ImGui.GetTime() * 3f);
+        float a = ok ? 1f : .55f;
 
-        dl.PushClipRect(r.ClipMin, r.ClipMax, true);
-        dl.AddCircle(r.Pin, (5f + 9f * t) * ui, ImGui.ColorConvertFloat4ToU32(new Vector4(1f, .35f, .5f, 1f - t)), 24, 2f);
-        dl.AddImage(tex.Handle, r.Pin - new Vector2(size / 2, size), r.Pin + new Vector2(size / 2, 0));
-        if (dbg)   // verde = posição "absoluta" do jogador · laranja = centro da seta/cone do jogo
-        {
-            dl.AddCircleFilled(r.PlayerAbs, 4f * ui, ImGui.ColorConvertFloat4ToU32(new Vector4(.1f, .9f, .2f, 1)), 12);
-            if (r.HasCone) dl.AddCircleFilled(r.Cone, 4f * ui, ImGui.ColorConvertFloat4ToU32(new Vector4(1f, .55f, 0f, 1)), 12);
-        }
+        dl.PushClipRect(v.ClipMin, v.ClipMax, true);
+        dl.AddCircle(pin, (5f + 9f * t) * uis, ImGui.ColorConvertFloat4ToU32(new Vector4(1f, .35f, .5f, (1f - t) * a)), 24, 2f);
+        dl.AddImage(tex.Handle, pin - new Vector2(size / 2, size), pin + new Vector2(size / 2, 0), Vector2.Zero, Vector2.One,
+                    ImGui.ColorConvertFloat4ToU32(new Vector4(1, 1, 1, a)));
         dl.PopClipRect();
+        if (!ok) StatusText(dl, v, Loc.T("pin_calibrating"));
 
-        var mouse = ImGui.GetMousePos();
-        bool inClip = mouse.X >= r.ClipMin.X && mouse.X <= r.ClipMax.X && mouse.Y >= r.ClipMin.Y && mouse.Y <= r.ClipMax.Y;
-        if (inClip && Vector2.Distance(mouse, r.Pin - new Vector2(0, size / 2)) < size / 2 && !ImGui.GetIO().WantCaptureMouse)
+        bool hoverPin = inside && Vector2.Distance(mouse, pin - new Vector2(0, size / 2)) < size / 2;
+        if (hoverPin && !ImGui.GetIO().WantCaptureMouse)
             ImGui.SetTooltip(dbg ? Loc.T("map_player") : $"{config.SpouseName} · {spouse.Distance:F0}y");
     }
 
