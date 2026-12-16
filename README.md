@@ -49,8 +49,6 @@ Eorzea é enorme, e o coração da gente sempre acha um jeito de se perder nela.
 
 <p align="center"><img src="assets/eyes_closed.png" width="90"> &nbsp;➜&nbsp; <img src="assets/eyes_open.png" width="90"><br><sub>Olhinhos fechados: tudo tranquilo · abertos: alguém está olhando para o seu amor</sub></p>
 
-<p align="center"><img src="assets/preview_certificate.png" width="42%" alt="Registro de casamento gerado pelo SOFI (idioma do mod)"><br><sub>Registro de casamento gerado pelo SOFI (idioma do mod)</sub></p>
-
 ## 🕊️ Instalação
 
 1. No jogo, digite `/xlsettings` e abra a aba **Experimental**.
