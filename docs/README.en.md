@@ -69,7 +69,7 @@ https://raw.githubusercontent.com/yurammaruy/SOFI/main/repo.json
 
 ## 🍀 Good to know
 
-- Exact position is only available when your spouse is **near you** or **in your party**: that is what the game allows.
+- Exact position is only available when your spouse is **near you** or **in your party**: that is what the game allows. When they are in another zone, SOFI reads their location from your **Friend List** (your spouse must be on it) and teleports you to the closest aetheryte you have already unlocked.
 - The game does not tell plugins who your spouse is or when you got married. So target your spouse and click **Mark target** in settings, then enter the date you got married. Just once!
 - Third-party plugins are not officially allowed by Square Enix. Use at your own risk.
 

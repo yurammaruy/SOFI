@@ -13,6 +13,14 @@ public static class Loc
 
     public static string Current = "pt-BR";
 
+    /// <summary>Data no formato do idioma escolhido (pt-BR: 14/02/2025).</summary>
+    public static string FormatDate(System.DateTime d)
+    {
+        var tag = Current switch { "en" => "en-US", "ja" => "ja-JP", "de" => "de-DE", "fr" => "fr-FR", _ => "pt-BR" };
+        try { return d.ToString("d", System.Globalization.CultureInfo.GetCultureInfo(tag)); }
+        catch { return d.ToString("yyyy-MM-dd"); }
+    }
+
     public static string T(string key, params object[] args)
     {
         string s = key;

@@ -69,7 +69,7 @@ https://raw.githubusercontent.com/yurammaruy/SOFI/main/repo.json
 
 ## 🍀 Gut zu wissen
 
-- Die genaue Position ist nur verfügbar, wenn dein Partner **in deiner Nähe** oder **in deiner Gruppe** ist – das erlaubt das Spiel.
+- Die genaue Position ist nur verfügbar, wenn dein Partner **in deiner Nähe** oder **in deiner Gruppe** ist – das erlaubt das Spiel. Ist er in einem anderen Gebiet, liest SOFI den Ort aus deiner **Freundesliste** (dein Partner muss darin stehen) und teleportiert dich zum nächstgelegenen, bereits freigeschalteten Ätheryten.
 - Das Spiel verrät dem Plugin weder, wer dein Partner ist, noch wann ihr geheiratet habt. Wähle deinen Partner als Ziel, klicke in den Einstellungen auf **Ziel markieren** und gib das Datum eurer Hochzeit ein. Nur einmal!
 - Plugins von Drittanbietern sind von Square Enix nicht offiziell erlaubt. Nutzung auf eigene Gefahr.
 

@@ -69,7 +69,7 @@ https://raw.githubusercontent.com/yurammaruy/SOFI/main/repo.json
 
 ## 🍀 Bom saber
 
-- A posição exata só existe quando o seu cônjuge está **perto de você** ou **no seu grupo**: é o que o jogo permite.
+- A posição exata só existe quando o seu cônjuge está **perto de você** ou **no seu grupo**: é o que o jogo permite. Quando ele está em outra área, o SOFI lê o local na sua **Lista de Amigos** (seu cônjuge precisa estar nela) e teleporta você para o éter já liberado mais próximo.
 - O jogo não diz ao plugin quem é o seu cônjuge nem quando vocês se casaram. Por isso, selecione seu cônjuge como alvo e clique em **Marcar alvo** nas configurações, e informe a data em que se casaram. É só uma vez!
 - Plugins de terceiros não são oficialmente permitidos pela Square Enix. Use por sua conta e risco.
 

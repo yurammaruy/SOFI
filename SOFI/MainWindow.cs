@@ -166,7 +166,6 @@ public sealed class MainWindow : Window
     {
         string[] tips = { Loc.T("tip_locate"), Loc.T("tip_teleport"), Loc.T("tip_jealousy"), Loc.T("tip_reminder") };
         var rem = plugin.Reminder;
-        int? left = ReminderService.NextAnniversary(cfg, DateTime.Today) is { } a ? (a - DateTime.Today).Days : null;
 
         // legenda pequena no rodapé de cada botão + estado (ligado/desligado)
         string[] cap =
@@ -174,7 +173,7 @@ public sealed class MainWindow : Window
             cfg.Tracking ? Loc.T("tracking_on") : Loc.T("tracking_off"),
             "",
             !cfg.JealousyEnabled ? Loc.T("tracking_off") : sp.Watchers.Count > 0 ? Loc.T("cap_watching", sp.Watchers.Count) : Loc.T("active"),
-            !cfg.HasWeddingDate ? Loc.T("cap_set_date") : left == 0 ? "♥ !" : Loc.T("cap_countdown", left ?? 0),
+            cfg.HasWeddingDate ? Loc.FormatDate(new DateTime(cfg.WeddingYear, cfg.WeddingMonth, cfg.WeddingDay)) : "",
         };
         bool[] on = { cfg.Tracking, false, cfg.JealousyEnabled, cfg.ReminderEnabled && cfg.HasWeddingDate };
         bool alarm = sp.Watchers.Count > 0 && cfg.JealousyEnabled;
@@ -204,15 +203,11 @@ public sealed class MainWindow : Window
                 case 0:
                     cfg.Tracking = !cfg.Tracking; cfg.Save();
                     if (cfg.Tracking && sp.Source is not (SpouseSource.Nearby or SpouseSource.Party))
-                        Plugin.Chat.Print("[SOFI] " + Loc.T(string.IsNullOrWhiteSpace(cfg.SpouseName) ? "no_spouse" : "status_unknown"));
-                    else sp.PushMapFlag(true);
+                        Plugin.Chat.Print("[SOFI] " + Loc.T(string.IsNullOrWhiteSpace(cfg.SpouseName) ? "no_spouse" : sp.Source == SpouseSource.OtherZone ? "status_other_zone" : "status_unknown"));
                     break;
                 case 1: plugin.Teleport.TeleportToSpouse(); break;
                 case 2: cfg.JealousyEnabled = !cfg.JealousyEnabled; cfg.Save(); break;
-                case 3:
-                    if (!cfg.HasWeddingDate) settings = true;
-                    else { cfg.ReminderEnabled = !cfg.ReminderEnabled; cfg.Save(); }
-                    break;
+                case 3: break;   // por enquanto o calendário só exibe a data do casamento
             }
         }
     }

@@ -69,7 +69,7 @@ https://raw.githubusercontent.com/yurammaruy/SOFI/main/repo.json
 
 ## 🍀 Bon à savoir
 
-- La position exacte n'est disponible que si votre moitié est **près de vous** ou **dans votre groupe** : c'est ce que le jeu permet.
+- La position exacte n'est disponible que si votre moitié est **près de vous** ou **dans votre groupe** : c'est ce que le jeu permet. S'il est dans une autre zone, SOFI lit son emplacement dans votre **liste d'amis** (votre époux(se) doit y figurer) et vous téléporte à l'éthérite déjà débloqué le plus proche.
 - Le jeu ne dit pas au plugin qui est votre époux(se) ni quand vous vous êtes mariés. Ciblez votre époux(se), cliquez sur **Marquer la cible** dans les paramètres, puis saisissez la date de votre mariage. Une seule fois !
 - Les plugins tiers ne sont pas officiellement autorisés par Square Enix. Utilisation à vos risques.
 

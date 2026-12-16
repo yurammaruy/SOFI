@@ -32,6 +32,7 @@ public sealed class Plugin : IDalamudPlugin
     public ReminderService Reminder { get; }
     private readonly WindowSystem windows = new("SOFI");
     private readonly MainWindow main;
+    private readonly WatchersWindow watchers;
     private readonly Overlay overlay;
 
     public Plugin()
@@ -44,7 +45,10 @@ public sealed class Plugin : IDalamudPlugin
         Reminder = new ReminderService(Config);
         main = new MainWindow(this);
         overlay = new Overlay(Config, Spouse);
+        watchers = new WatchersWindow(this);
+        overlay.OnEyesClick = () => watchers.IsOpen = !watchers.IsOpen;
         windows.AddWindow(main);
+        windows.AddWindow(watchers);
 
         Commands.AddHandler(Cmd, new CommandInfo(OnCommand)
         {
@@ -66,8 +70,9 @@ public sealed class Plugin : IDalamudPlugin
             case "tp": Teleport.TeleportToSpouse(); break;
             case "find": Spouse.PushMapFlag(force: true); break;
             case "debug":
-                overlay.DebugUsePlayer = !overlay.DebugUsePlayer;
-                Chat.Print($"[SOFI] debug {(overlay.DebugUsePlayer ? "ON — abra o mapa: o pin deve ficar sobre a SUA seta" : "OFF")} | {overlay.LastInfo}");
+                overlay.DebugMode = (overlay.DebugMode + 1) % 4;   // 0 off · 1 auto · 2 absoluto · 3 âncora
+                if (overlay.DebugMode > 0) { Config.MapPinMode = overlay.DebugMode - 1; Config.Save(); }
+                Chat.Print($"[SOFI] debug {(new[] { "OFF", "ON auto", "ON absoluto", "ON âncora" })[overlay.DebugMode]} — abra o mapa (M): o pin deve ficar sobre a SUA seta | {overlay.LastInfo}");
                 break;
             default: main.Toggle(); break;
         }

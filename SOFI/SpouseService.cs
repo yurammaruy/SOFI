@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Numerics;
 using Dalamud.Game.ClientState.Objects.SubKinds;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
+using FFXIVClientStructs.FFXIV.Client.UI.Info;
 
 namespace SOFI;
 
@@ -12,7 +13,7 @@ public enum SpouseSource { Unknown, Nearby, Party, OtherZone }
 /// Localiza o cônjuge. O jogo SÓ expõe posição exata de quem está:
 ///  - no object table (perto, ~raio de renderização), ou
 ///  - no seu grupo (party) na mesma área.
-/// Fora disso, só dá para saber (via Lista de Amigos) a área — ver TODO abaixo.
+/// Fora disso, a área do cônjuge vem da Lista de Amigos (só ele é consultado).
 /// </summary>
 public sealed class SpouseService
 {
@@ -25,6 +26,7 @@ public sealed class SpouseService
     public float Distance { get; private set; }
     public uint JobId => config.LastJobId;
     public string LocationName { get; private set; } = "";
+    public uint Territory { get; private set; }            // área do cônjuge (0 = desconhecida)
     public List<string> Watchers { get; } = new();
     public string? SpouseLookingAt { get; private set; }   // jogador (que não é você) para quem o cônjuge está olhando
     private readonly HashSet<string> alerted = new();
@@ -37,7 +39,7 @@ public sealed class SpouseService
         nextTick = DateTime.UtcNow.AddMilliseconds(100);
 
         var me = Plugin.Objects.LocalPlayer;
-        Source = SpouseSource.Unknown; ObjectId = 0; Watchers.Clear(); LocationName = ""; SpouseLookingAt = null;
+        Source = SpouseSource.Unknown; ObjectId = 0; Watchers.Clear(); LocationName = ""; SpouseLookingAt = null; Territory = 0;
         if (me == null || string.IsNullOrWhiteSpace(config.SpouseName)) return;
 
         // 1) Perto de você
@@ -48,6 +50,7 @@ public sealed class SpouseService
                 Source = SpouseSource.Nearby; Position = pc.Position; ObjectId = pc.GameObjectId;
                 SetJob(pc.ClassJob.RowId);
                 SpouseLookingAt = FindLookedAt(pc, me.GameObjectId);
+                Territory = Plugin.ClientState.TerritoryType;
                 break;
             }
         }
@@ -60,16 +63,16 @@ public sealed class SpouseService
                 if (m.Name.TextValue.Equals(config.SpouseName, StringComparison.OrdinalIgnoreCase))
                 {
                     if (m.Territory.RowId == Plugin.ClientState.TerritoryType)
-                    { Source = SpouseSource.Party; Position = m.Position; }
-                    else { Source = SpouseSource.OtherZone; LocationName = PlaceOf(m.Territory.RowId); }
+                    { Source = SpouseSource.Party; Position = m.Position; Territory = m.Territory.RowId; }
+                    else { Source = SpouseSource.OtherZone; Territory = m.Territory.RowId; LocationName = PlaceOf(m.Territory.RowId); }
                     SetJob(m.ClassJob.RowId);
                     break;
                 }
             }
         }
 
-        // TODO (3): Lista de Amigos (InfoProxyFriendList) para saber a ÁREA do cônjuge quando não está
-        // perto nem no grupo -> Source = OtherZone + TerritoryId, permitindo o teleporte por área.
+        // 3) Lista de Amigos — usada SOMENTE para achar o cônjuge: área onde ele está quando não está perto nem no grupo
+        if (Source is SpouseSource.Unknown or SpouseSource.OtherZone) FriendLookup();
 
         if (Source is SpouseSource.Nearby or SpouseSource.Party)
         {
@@ -79,6 +82,27 @@ public sealed class SpouseService
         }
 
         if (config.JealousyEnabled && Source == SpouseSource.Nearby) ScanJealousy(me);
+    }
+
+    private unsafe void FriendLookup()
+    {
+        try
+        {
+            var friends = InfoProxyFriendList.Instance();
+            if (friends == null) return;
+            var common = (InfoProxyCommonList*)friends;
+            foreach (var cd in common->CharDataSpan)
+            {
+                if (!cd.NameString.Equals(config.SpouseName, StringComparison.OrdinalIgnoreCase)) continue;
+                if (cd.Location == 0) return;                 // offline / sem local
+                Source = SpouseSource.OtherZone;
+                Territory = cd.Location;
+                LocationName = PlaceOf(cd.Location);
+                SetJob(cd.Job);
+                return;
+            }
+        }
+        catch (Exception e) { Plugin.Log.Warning(e, "SOFI: lista de amigos"); }
     }
 
     private void ScanJealousy(IPlayerCharacter me)
@@ -164,7 +188,7 @@ public sealed class SpouseService
     public void ClearSpouse()
     {
         config.SpouseName = ""; config.LastJobId = 0; config.Tracking = false; config.Save();
-        Source = SpouseSource.Unknown; ObjectId = 0; LocationName = ""; SpouseLookingAt = null;
+        Source = SpouseSource.Unknown; ObjectId = 0; LocationName = ""; SpouseLookingAt = null; Territory = 0;
         Watchers.Clear(); alerted.Clear();
     }
 
