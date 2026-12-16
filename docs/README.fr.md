@@ -30,6 +30,7 @@ Eorzea est immense, et les cœurs s'y perdent facilement. **SOFI** — la *Signi
 <tr><td width="72" align="center"><img src="../assets/icons/icon_teleport.png" width="64"></td><td><b>Se téléporter</b><br>Un clic et vous voilà à l'éthérite le plus proche de l'être aimé.</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_jealousy.png" width="64"></td><td><b>Jalousie</b><br>De petits yeux près de la minicarte s'ouvrent dès que quelqu'un regarde votre époux(se), et SOFI vous prévient. Cliquez dessus pour voir qui regarde — et qui votre époux(se) regarde. (Juste un tout petit peu de jalousie, promis.)</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_reminder.png" width="64"></td><td><b>Se souvenir</b><br>Garde le jour de votre mariage et vous prévient à l'approche de votre anniversaire de mariage. Plus jamais d'oubli. 💍</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_certificate.png" width="64"></td><td><b>Immortaliser</b><br>Un clic sur le cœur du menu crée votre <b>certificat de mariage</b> : une image avec la date de votre mariage et vos deux signatures, enregistrée sur le Bureau, dans la langue du plugin. 💍</td></tr>
 </table>
 
 </td>
@@ -48,6 +49,8 @@ Eorzea est immense, et les cœurs s'y perdent facilement. **SOFI** — la *Signi
 <p align="center"><sub>Menu principal · Paramètres (engrenage)</sub></p>
 
 <p align="center"><img src="../assets/eyes_closed.png" width="90"> &nbsp;➜&nbsp; <img src="../assets/eyes_open.png" width="90"><br><sub>Yeux fermés : tout va bien · yeux ouverts : quelqu'un regarde votre amour</sub></p>
+
+<p align="center"><img src="../assets/preview_certificate.png" width="42%" alt="Certificat de mariage créé par SOFI (dans la langue du plugin)"><br><sub>Certificat de mariage créé par SOFI (dans la langue du plugin)</sub></p>
 
 ## 🕊️ Installation
 

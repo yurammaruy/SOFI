@@ -2,11 +2,21 @@
   "Author": "yurammaruy",
   "Name": "SOFI",
   "InternalName": "SOFI",
-  "Punchline": "Significant Other Finder Interface — encontre seu cônjuge em Eorzea.",
-  "Description": "Localiza seu cônjuge em tempo real, teleporta até o ponto mais próximo, mostra quem está olhando para ele (ciúme) e lembra o aniversário de casamento.",
-  "Tags": ["marriage", "spouse", "map", "teleport", "reminder", "utility"],
+  "Punchline": "Encontre seu amor em Eorzea.",
+  "Description": "SOFI (Significant Other Finder Interface) foi feito só para o seu cônjuge.\n\n• Pin de coração no mapa do jogo, acompanhando seu cônjuge em tempo real.\n• Teleporte para o éter já liberado mais próximo dele (usa a Lista de Amigos quando ele está em outra área).\n• Olhinhos perto do minimapa: abrem quando alguém olha para o seu cônjuge (ou quando ele olha para outra pessoa). Clique neles para ver os nomes.\n• Aniversário de casamento: guarda a data em que vocês se casaram e avisa quando o aniversário estiver chegando.\n• Registro de casamento: clique no coração do menu para gerar uma imagem com a data e as assinaturas de vocês dois e salvá-la na Área de Trabalho.\n• Português (padrão), English, 日本語, Deutsch e Français.\n\nEnglish: made only for your spouse. A heart pin on the game map that follows them in real time, teleport to the nearest aetheryte you have unlocked, jealousy eyes near the minimap, wedding anniversary reminders, and a keepsake marriage certificate image saved to your Desktop.",
+  "Tags": [
+    "marriage",
+    "spouse",
+    "map",
+    "teleport",
+    "reminder",
+    "utility",
+    "certificate"
+  ],
   "RepoUrl": "https://github.com/yurammaruy/SOFI",
   "IconUrl": "https://raw.githubusercontent.com/yurammaruy/SOFI/main/assets/icon.png",
-  "ImageUrls": ["https://raw.githubusercontent.com/yurammaruy/SOFI/main/assets/preview_menu.png"],
-  "CommandHelpMessage": "/sofi — abre/fecha a janela  |  /sofi tp — teleporta até seu cônjuge  |  /sofi find — marca no mapa"
+  "ImageUrls": [
+    "https://raw.githubusercontent.com/yurammaruy/SOFI/main/assets/preview_menu.png"
+  ],
+  "CommandHelpMessage": "/sofi — abre/fecha a janela  |  /sofi tp — teleporta até seu cônjuge  |  /sofi find — coloca a bandeira do jogo no mapa"
 }

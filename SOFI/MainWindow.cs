@@ -149,6 +149,15 @@ public sealed class MainWindow : Window
         dl.PopClipRect();
         if (Hit("##name", 620, 124, 233, 31)) settings = true;
 
+        // --- coração do perfil: clique cria o registro de casamento (imagem na Área de Trabalho) ---
+        bool certClick = Hit("##cert", 901, 93, 156, 131);
+        if (ImGui.IsItemHovered())
+        {
+            dl.AddRectFilled(P(901, 93), P(1057, 224), Col(1, 1, 1, .22f), 22 * s);
+            ImGui.SetTooltip(Loc.T("tip_certificate"));
+        }
+        if (certClick) plugin.Certificate.Generate(() => settings = true);
+
         // --- local atual ---
         dl.PushClipRect(P(657, 176), P(837, 204), true);
         string loc = sp.Source switch

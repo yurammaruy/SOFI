@@ -30,6 +30,7 @@ Eorzea é enorme, e o coração da gente sempre acha um jeito de se perder nela.
 <tr><td width="72" align="center"><img src="assets/icons/icon_teleport.png" width="64"></td><td><b>Teleportar</b><br>Um clique e você vai para o éter mais próximo de quem você ama.</td></tr>
 <tr><td width="72" align="center"><img src="assets/icons/icon_jealousy.png" width="64"></td><td><b>Ciúme</b><br>Uns olhinhos perto do minimapa se abrem quando alguém olha para o seu cônjuge, e o SOFI te avisa. Clique neles para ver quem está olhando — e para quem o seu cônjuge está olhando. (Só um pouquinho de ciúme, prometo.)</td></tr>
 <tr><td width="72" align="center"><img src="assets/icons/icon_reminder.png" width="64"></td><td><b>Lembrar</b><br>Guarda o dia em que vocês se casaram e avisa quando o aniversário de casamento estiver chegando. Nunca mais esqueça. 💍</td></tr>
+<tr><td width="72" align="center"><img src="assets/icons/icon_certificate.png" width="64"></td><td><b>Registrar</b><br>Um clique no coração do menu cria o seu <b>registro de casamento</b>: uma imagem com a data e as assinaturas de vocês dois, salva na Área de Trabalho, no idioma do mod. 💍</td></tr>
 </table>
 
 </td>
@@ -48,6 +49,8 @@ Eorzea é enorme, e o coração da gente sempre acha um jeito de se perder nela.
 <p align="center"><sub>Menu principal · Configurações (engrenagem)</sub></p>
 
 <p align="center"><img src="assets/eyes_closed.png" width="90"> &nbsp;➜&nbsp; <img src="assets/eyes_open.png" width="90"><br><sub>Olhinhos fechados: tudo tranquilo · abertos: alguém está olhando para o seu amor</sub></p>
+
+<p align="center"><img src="assets/preview_certificate.png" width="42%" alt="Registro de casamento gerado pelo SOFI (idioma do mod)"><br><sub>Registro de casamento gerado pelo SOFI (idioma do mod)</sub></p>
 
 ## 🕊️ Instalação
 

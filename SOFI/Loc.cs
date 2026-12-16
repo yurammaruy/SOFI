@@ -34,6 +34,11 @@ public static class Loc
     {
         ["pt-BR"] = new()
         {
+            ["tip_certificate"] = "Criar o registro de casamento e salvar na Área de Trabalho",
+            ["cert_generating"] = "Criando o registro de casamento…",
+            ["cert_saved"] = "Registro de casamento salvo na Área de Trabalho: {0}",
+            ["cert_error"] = "Não foi possível criar o registro: {0}",
+            ["cert_filename"] = "Registro de Casamento",
             ["spouse_looking"] = "Seu cônjuge está olhando para:",
             ["spouse_looking_none"] = "Seu cônjuge não está olhando para ninguém.",
             ["opt_eyes_spouse_looks"] = "Abrir os olhinhos também quando meu cônjuge olhar para outra pessoa",
@@ -81,6 +86,11 @@ public static class Loc
         },
         ["en"] = new()
         {
+            ["tip_certificate"] = "Create the marriage certificate and save it to your Desktop",
+            ["cert_generating"] = "Creating the marriage certificate…",
+            ["cert_saved"] = "Marriage certificate saved to your Desktop: {0}",
+            ["cert_error"] = "Could not create the certificate: {0}",
+            ["cert_filename"] = "Marriage Certificate",
             ["spouse_looking"] = "Your spouse is looking at:",
             ["spouse_looking_none"] = "Your spouse isn't looking at anyone.",
             ["opt_eyes_spouse_looks"] = "Also open the eyes when my spouse looks at someone else",
@@ -128,6 +138,11 @@ public static class Loc
         },
         ["ja"] = new()
         {
+            ["tip_certificate"] = "結婚証明書を作成してデスクトップに保存",
+            ["cert_generating"] = "結婚証明書を作成中…",
+            ["cert_saved"] = "結婚証明書をデスクトップに保存しました：{0}",
+            ["cert_error"] = "証明書を作成できませんでした：{0}",
+            ["cert_filename"] = "結婚証明書",
             ["spouse_looking"] = "伴侶が見ている相手：",
             ["spouse_looking_none"] = "伴侶は誰も見ていません。",
             ["opt_eyes_spouse_looks"] = "伴侶が他の人を見ているときも目を開く",
@@ -175,6 +190,11 @@ public static class Loc
         },
         ["de"] = new()
         {
+            ["tip_certificate"] = "Eheurkunde erstellen und auf dem Desktop speichern",
+            ["cert_generating"] = "Eheurkunde wird erstellt…",
+            ["cert_saved"] = "Eheurkunde auf dem Desktop gespeichert: {0}",
+            ["cert_error"] = "Die Urkunde konnte nicht erstellt werden: {0}",
+            ["cert_filename"] = "Eheurkunde",
             ["spouse_looking"] = "Dein Partner schaut auf:",
             ["spouse_looking_none"] = "Dein Partner schaut niemanden an.",
             ["opt_eyes_spouse_looks"] = "Augen auch öffnen, wenn mein Partner jemand anderen anschaut",
@@ -222,6 +242,11 @@ public static class Loc
         },
         ["fr"] = new()
         {
+            ["tip_certificate"] = "Créer le certificat de mariage et l'enregistrer sur le Bureau",
+            ["cert_generating"] = "Création du certificat de mariage…",
+            ["cert_saved"] = "Certificat de mariage enregistré sur le Bureau : {0}",
+            ["cert_error"] = "Impossible de créer le certificat : {0}",
+            ["cert_filename"] = "Certificat de mariage",
             ["spouse_looking"] = "Votre époux(se) regarde :",
             ["spouse_looking_none"] = "Votre époux(se) ne regarde personne.",
             ["opt_eyes_spouse_looks"] = "Ouvrir aussi les yeux quand mon époux(se) regarde quelqu'un d'autre",

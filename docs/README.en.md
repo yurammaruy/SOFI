@@ -30,6 +30,7 @@ Eorzea is vast, and hearts have a way of getting lost in it. **SOFI** — the *S
 <tr><td width="72" align="center"><img src="../assets/icons/icon_teleport.png" width="64"></td><td><b>Teleport</b><br>One click and you are at the aetheryte closest to the one you love.</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_jealousy.png" width="64"></td><td><b>Jealousy</b><br>Little eyes near the minimap open whenever someone looks at your spouse, and SOFI lets you know. Click them to see who is looking — and who your spouse is looking at. (Just a tiny bit of jealousy, promise.)</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_reminder.png" width="64"></td><td><b>Remember</b><br>Keeps the day you got married and reminds you when your wedding anniversary is near. Never forget again. 💍</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_certificate.png" width="64"></td><td><b>Certify</b><br>One click on the heart in the menu creates your <b>marriage certificate</b>: an image with your wedding date and both signatures, saved to your Desktop in the language of the mod. 💍</td></tr>
 </table>
 
 </td>
@@ -48,6 +49,8 @@ Eorzea is vast, and hearts have a way of getting lost in it. **SOFI** — the *S
 <p align="center"><sub>Main menu · Settings (gear)</sub></p>
 
 <p align="center"><img src="../assets/eyes_closed.png" width="90"> &nbsp;➜&nbsp; <img src="../assets/eyes_open.png" width="90"><br><sub>Closed eyes: all calm · open eyes: someone is looking at your love</sub></p>
+
+<p align="center"><img src="../assets/preview_certificate.png" width="42%" alt="Marriage certificate created by SOFI (in the language of the mod)"><br><sub>Marriage certificate created by SOFI (in the language of the mod)</sub></p>
 
 ## 🕊️ Installation
 

@@ -8,6 +8,11 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.*" />
+    <PackageReference Include="SixLabors.ImageSharp.Drawing" Version="2.1.*" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\certificate\**\*" CopyToOutputDirectory="PreserveNewest" Link="Resources\certificate\%(RecursiveDir)%(Filename)%(Extension)" />
     <Content Include="Resources\*.png" CopyToOutputDirectory="PreserveNewest" Link="Resources\%(Filename)%(Extension)" />
     <Content Include="..\assets\icon.png" Link="images\icon.png" CopyToOutputDirectory="PreserveNewest" Visible="false" />
   </ItemGroup>

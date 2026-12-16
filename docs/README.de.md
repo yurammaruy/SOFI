@@ -30,6 +30,7 @@ Eorzea ist riesig, und Herzen verlaufen sich darin leicht. **SOFI** — das *Sig
 <tr><td width="72" align="center"><img src="../assets/icons/icon_teleport.png" width="64"></td><td><b>Teleportieren</b><br>Ein Klick, und du bist am Ätheryten, der deinem Liebsten am nächsten ist.</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_jealousy.png" width="64"></td><td><b>Eifersucht</b><br>Kleine Augen neben der Minikarte öffnen sich, sobald jemand deinen Partner anschaut – und SOFI warnt dich. Ein Klick zeigt, wer schaut – und wen dein Partner anschaut. (Nur ein ganz kleines bisschen Eifersucht, versprochen.)</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_reminder.png" width="64"></td><td><b>Erinnern</b><br>Merkt sich den Tag, an dem ihr geheiratet habt, und erinnert dich rechtzeitig an euren Hochzeitstag. Nie mehr vergessen. 💍</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_certificate.png" width="64"></td><td><b>Beurkunden</b><br>Ein Klick auf das Herz im Menü erstellt eure <b>Eheurkunde</b>: ein Bild mit Hochzeitsdatum und beiden Unterschriften, auf dem Desktop gespeichert – in der Sprache des Plugins. 💍</td></tr>
 </table>
 
 </td>
@@ -48,6 +49,8 @@ Eorzea ist riesig, und Herzen verlaufen sich darin leicht. **SOFI** — das *Sig
 <p align="center"><sub>Hauptmenü · Einstellungen (Zahnrad)</sub></p>
 
 <p align="center"><img src="../assets/eyes_closed.png" width="90"> &nbsp;➜&nbsp; <img src="../assets/eyes_open.png" width="90"><br><sub>Geschlossene Augen: alles ruhig · offene Augen: jemand schaut auf deine Liebe</sub></p>
+
+<p align="center"><img src="../assets/preview_certificate.png" width="42%" alt="Von SOFI erstellte Eheurkunde (in der Sprache des Plugins)"><br><sub>Von SOFI erstellte Eheurkunde (in der Sprache des Plugins)</sub></p>
 
 ## 🕊️ Installation
 

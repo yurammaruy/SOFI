@@ -30,6 +30,7 @@ public sealed class Plugin : IDalamudPlugin
     public SpouseService Spouse { get; }
     public TeleportService Teleport { get; }
     public ReminderService Reminder { get; }
+    public CertificateService Certificate { get; }
     private readonly WindowSystem windows = new("SOFI");
     private readonly MainWindow main;
     private readonly WatchersWindow watchers;
@@ -43,6 +44,7 @@ public sealed class Plugin : IDalamudPlugin
         Spouse = new SpouseService(Config);
         Teleport = new TeleportService(Spouse);
         Reminder = new ReminderService(Config);
+        Certificate = new CertificateService(Config);
         main = new MainWindow(this);
         overlay = new Overlay(Config, Spouse);
         watchers = new WatchersWindow(this);

@@ -30,6 +30,7 @@
 <tr><td width="72" align="center"><img src="../assets/icons/icon_teleport.png" width="64"></td><td><b>テレポ</b><br>ワンクリックで、伴侶にいちばん近いエーテライトへ。</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_jealousy.png" width="64"></td><td><b>やきもち</b><br>誰かが伴侶を見ると、ミニマップ付近の小さな目が開いてお知らせします。クリックすると、誰が見ているか、そして伴侶が誰を見ているかが分かります。（ほんの少しだけ、やきもちを。）</td></tr>
 <tr><td width="72" align="center"><img src="../assets/icons/icon_reminder.png" width="64"></td><td><b>覚える</b><br>ふたりが結婚した日を覚えておき、結婚記念日が近づくとお知らせ。もう忘れません。</td></tr>
+<tr><td width="72" align="center"><img src="../assets/icons/icon_certificate.png" width="64"></td><td><b>記録する</b><br>メニューのハートをクリックすると、結婚した日とふたりの署名入りの<b>結婚証明書</b>の画像がデスクトップに保存されます（プラグインの言語で作成）。💍</td></tr>
 </table>
 
 </td>
@@ -48,6 +49,8 @@
 <p align="center"><sub>メインメニュー · 設定（歯車）</sub></p>
 
 <p align="center"><img src="../assets/eyes_closed.png" width="90"> &nbsp;➜&nbsp; <img src="../assets/eyes_open.png" width="90"><br><sub>閉じた目：平和 · 開いた目：誰かが伴侶を見ています</sub></p>
+
+<p align="center"><img src="../assets/preview_certificate.png" width="42%" alt="SOFI が作成する結婚証明書（プラグインの言語）"><br><sub>SOFI が作成する結婚証明書（プラグインの言語）</sub></p>
 
 ## 🕊️ インストール
 
